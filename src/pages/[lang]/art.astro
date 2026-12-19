@@ -1,12 +1,14 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import artPortrait from '../../../Profile/IMG_20261220_011106_337.jpg';
 import LangSwitch from '../../components/LangSwitch.astro';
 import Arrow from '../../components/Arrow.astro';
 import { langs, url, site, telegramUrl, yearNow, digits, type Lang } from '../../data/site';
 import { ui, artPage } from '../../data/ui';
 import { artCases } from '../../data/art';
 import { imagesFor, captionFor, featured, paintingImages } from '../../data/artImages';
+import { media, alt as paintingAlt } from '../../data/paintings';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -38,10 +40,13 @@ const others = cases.filter((x) => !x.imgs.length).map((x) => x.c);
 const paintings = await Promise.all(
   paintingImages.map(async (img) => ({
     img,
-    caption: img.stem.replace(/^\d+[\s._-]*/, '').replace(/[_-]+/g, ' '),
+    caption: media[img.medium]?.[lang] ?? img.medium,
+    alt: paintingAlt[img.stem]?.[lang] ?? (fa ? 'نقاشی' : 'Painting'),
     full: (await getImage({ src: img.src, width: Math.min(img.src.width, 2000), format: 'webp' })).src,
   })),
 );
+const mediaUsed = [...new Set(paintingImages.map((i) => i.medium))];
+const hiddenCount = paintings.filter((x) => !x.img.featured).length;
 ---
 <Base lang={lang} page="art/" theme="art" title={p.title} description={p.description} ogImage={og?.src}>
   <header class="art-header">
@@ -123,15 +128,25 @@ const paintings = await Promise.all(
           <h2 id="h-painting">{p.painting}</h2>
           <div class="case-meta"><span>{p.paintingSub}</span></div>
         </div>
-        <div class="painting-wall">
-          {paintings.map(({ img, caption, full }) => (
-            <figure class="art-fig">
-              <button type="button" data-full={full} data-caption={caption} aria-label={`${caption}: ${fa ? 'نمایش بزرگ' : 'view larger'}`}>
-                <Image src={img.src} alt={`${caption}${fa ? '، نقاشی' : ', painting'}`} widths={[400, 800, 1200]} sizes="(max-width: 860px) 92vw, 33vw" />
+        <div class="paint-filters" role="group" aria-label={p.paintingFilter}>
+          <button type="button" aria-pressed="true" data-medium="">{p.all}</button>
+          {mediaUsed.map((m) => (
+            <button type="button" aria-pressed="false" data-medium={m}>{media[m]?.[lang] ?? m}</button>
+          ))}
+        </div>
+        <div class="painting-wall" data-collapsed={hiddenCount > 0 ? 'true' : undefined}>
+          {paintings.map(({ img, caption, alt, full }) => (
+            <figure class="art-fig" data-medium={img.medium} data-extra={img.featured ? undefined : 'true'}>
+              <button type="button" data-full={full} data-caption={`${alt} · ${caption}`} aria-label={`${alt}، ${caption}: ${fa ? 'نمایش بزرگ' : 'view larger'}`}>
+                <Image src={img.src} alt={alt} widths={[400, 800, 1200]} sizes="(max-width: 860px) 92vw, 33vw" />
               </button>
               <figcaption>{caption}</figcaption>
             </figure>
           ))}
+        </div>
+        {hiddenCount > 0 && (
+          <p class="paint-more"><button type="button" class="btn-o">{p.showAll} ({digits(paintings.length, lang)})</button></p>
+        )}
         </div>
       </section>
     )}
@@ -154,6 +169,9 @@ const paintings = await Promise.all(
     <p class="tools"><b>{p.tools}</b> <span class="ltr">{p.toolsList}</span></p>
 
     <section class="art-contact" id="contact">
+      <figure class="contact-photo">
+        <Image src={artPortrait} alt={fa ? 'فاطمه خلیلی با کارت رویداد CTF' : 'Fatemeh Khalili wearing her CTF event badge'} widths={[300, 600]} sizes="300px" />
+      </figure>
       <p>{p.contactTitle}</p>
       <div class="btns">
         {site.email && <a class="btn-y" href={`mailto:${site.email}`}>{t.email}</a>}
@@ -184,7 +202,9 @@ const paintings = await Promise.all(
   const dlg = document.querySelector<HTMLDialogElement>('.lightbox')!;
   const img = dlg.querySelector('img')!;
   const cap = dlg.querySelector('.lb-cap')!;
-  const items = Array.from(document.querySelectorAll<HTMLButtonElement>('.art-fig button'));
+  const all = Array.from(document.querySelectorAll<HTMLButtonElement>('.art-fig button'));
+  let items = all;
+  const visible = () => all.filter((b) => b.offsetParent !== null);
   let at = 0;
   let opener: HTMLElement | null = null;
 
@@ -195,11 +215,34 @@ const paintings = await Promise.all(
     img.alt = b.querySelector('img')?.alt ?? '';
     cap.textContent = b.dataset.caption ?? '';
   }
-  items.forEach((b, i) =>
+  all.forEach((b) =>
     b.addEventListener('click', () => {
       opener = b;
-      show(i);
+      items = visible();
+      show(items.indexOf(b));
       dlg.showModal();
+    }),
+  );
+
+  // Painting wall: "show all" and medium filters.
+  const wall = document.querySelector<HTMLElement>('.painting-wall');
+  const more = document.querySelector<HTMLElement>('.paint-more');
+  more?.querySelector('button')?.addEventListener('click', () => {
+    wall?.removeAttribute('data-collapsed');
+    more.remove();
+  });
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.paint-filters button'));
+  filters.forEach((f) =>
+    f.addEventListener('click', () => {
+      const m = f.dataset.medium;
+      filters.forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
+      if (m) {
+        wall?.removeAttribute('data-collapsed');
+        more?.remove();
+      }
+      wall?.querySelectorAll<HTMLElement>('figure').forEach((fig) => {
+        fig.hidden = !!m && fig.dataset.medium !== m;
+      });
     }),
   );
   const rtl = document.documentElement.dir === 'rtl';

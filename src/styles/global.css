@@ -719,12 +719,40 @@ html[lang='en'] .case-text .lede {
   align-items: center;
   gap: var(--s3);
 }
+.contact-photo {
+  flex: none;
+  width: min(220px, 50vw);
+  border: 8px solid var(--paper);
+  box-shadow: 10px 10px 0 var(--yellow);
+  transform: rotate(-3deg);
+}
+.contact-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
 .art-contact p {
+  flex: 1 1 320px;
   font-family: var(--f-fa-display);
   font-size: clamp(36px, 5vw, 60px);
   line-height: 1.2;
 }
-html[lang='en'] .art-contact p {
+html[lang='en'] .contact-photo {
+  flex: none;
+  width: min(220px, 50vw);
+  border: 8px solid var(--paper);
+  box-shadow: 10px 10px 0 var(--yellow);
+  transform: rotate(-3deg);
+}
+.contact-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+.art-contact p {
+  flex: 1 1 320px;
   font-family: var(--f-en-display);
   text-transform: uppercase;
   line-height: 1.05;
@@ -775,6 +803,60 @@ html[lang='en'] .art-contact p {
   color: var(--yellow);
 }
 
+/* CTF case: green terminal, matching the event */
+.case.tone-terminal {
+  --term: #3dff7a;
+  --term-dim: #8fd9a6;
+  background:
+    repeating-linear-gradient(0deg, rgb(61 255 122 / 0.04) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 70% 20%, #0f2a17 0%, #07110a 70%);
+  color: #d6ffe1;
+}
+.case.tone-terminal .case-head {
+  border-bottom-color: var(--term);
+}
+.case.tone-terminal .case-head h2,
+.case.tone-terminal .case-head h2 .num {
+  color: var(--term);
+  text-shadow: 0 0 18px rgb(61 255 122 / 0.45);
+}
+.case.tone-terminal .case-meta .role,
+.case.tone-terminal .case-text .lede {
+  color: var(--term);
+}
+.case.tone-terminal .case-text .org {
+  color: var(--term-dim);
+}
+.case.tone-terminal .case-text .lede code {
+  background: transparent;
+  border: 2px solid var(--term);
+  color: var(--term);
+}
+.case.tone-terminal .case-text .lede code::after {
+  content: '_';
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.case.tone-terminal .case-meta::before {
+  content: '> ./escapachee --v2';
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  color: var(--term-dim);
+  direction: ltr;
+}
+.case.tone-terminal .art-fig button,
+.case.tone-terminal .art-fig:nth-child(3n + 2) button {
+  box-shadow: 0 0 0 2px var(--term), 0 0 32px rgb(61 255 122 / 0.35);
+}
+.case.tone-terminal .art-fig button:hover {
+  box-shadow: 0 0 0 3px var(--term), 0 0 48px rgb(61 255 122 / 0.55);
+}
+.case.tone-terminal figcaption {
+  color: var(--term-dim);
+}
+
 /* Painting wall */
 .painting {
   padding: var(--s8) var(--gutter);
@@ -796,6 +878,47 @@ html[lang='en'] .art-contact p {
 }
 .painting-wall .art-fig:nth-child(even) button {
   box-shadow: 10px 10px 0 var(--yellow);
+}
+
+.painting-wall[data-collapsed] [data-extra] {
+  display: none;
+}
+.painting .case-head h2 {
+  color: var(--paper);
+}
+.paint-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-bottom: var(--s4);
+}
+.paint-filters button {
+  font: inherit;
+  font-size: 15px;
+  min-height: 40px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--paper);
+  border: 2px solid var(--paper-dim);
+  cursor: pointer;
+}
+.paint-filters button[aria-pressed='true'] {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+.paint-filters button:hover {
+  border-color: var(--yellow);
+}
+.paint-more {
+  text-align: center;
+}
+.paint-more .btn-o {
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
 }
 
 /* Other collaborations */
@@ -1101,6 +1224,14 @@ html[lang='fa'] .ac-hero .copy > p {
   border-radius: 50%;
   background: #ff5a5a;
   margin-inline-end: 6px;
+}
+.ac-hero .portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 20px;
+  background: var(--a-tint-3);
 }
 .now-card {
   position: absolute;
@@ -1453,4 +1584,8 @@ html[lang='en'] .ac-contact p {
     animation: none !important;
     transition: none !important;
   }
+}
+
+[hidden] {
+  display: none !important;
 }

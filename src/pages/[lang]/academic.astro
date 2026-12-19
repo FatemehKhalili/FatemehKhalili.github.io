@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import portrait from '../../../Profile/IMG_20261220_011426_269.jpg';
 import LangSwitch from '../../components/LangSwitch.astro';
 import Arrow from '../../components/Arrow.astro';
 import { langs, url, site, telegramUrl, yearNow, type Lang } from '../../data/site';
@@ -14,20 +16,6 @@ const t = ui[lang];
 const a = academic[lang];
 const fa = lang === 'fa';
 
-// Five EEG-like channels for the hero "scope", generated once at build time.
-function wave(seed: number) {
-  let d = 'M0 23';
-  let s = seed;
-  for (let x = 6; x <= 300; x += 6) {
-    s = (s * 9301 + 49297) % 233280;
-    const r = s / 233280;
-    const spike = r > 0.93 ? (r - 0.9) * 260 : 0;
-    const y = 23 + Math.sin(x / (6 + seed)) * 7 + (r - 0.5) * 10 + (seed % 2 ? spike : -spike);
-    d += ` L${x} ${Math.max(2, Math.min(44, y)).toFixed(1)}`;
-  }
-  return d;
-}
-const channels = ['Fp1', 'Fz', 'C3', 'Pz', 'O2'].map((name, i) => ({ name, d: wave(i + 3) }));
 ---
 <Base lang={lang} page="academic/" theme="academic" title={a.title} description={a.description}>
   <header class="ac-header">
@@ -56,18 +44,14 @@ const channels = ['Fp1', 'Fz', 'C3', 'Pz', 'O2'].map((name, i) => ({ name, d: wa
         </div>
       </div>
       <div class="side">
-        <div class="scope" aria-hidden="true">
-          <div class="top"><span class="rec">EEG · 256 Hz</span><span>music_stimulus_03</span></div>
-          <div class="chs">
-            {channels.map((c) => (
-              <div class="ch">
-                <span>{c.name}</span>
-                <svg viewBox="0 0 300 46" preserveAspectRatio="none"><path d={c.d} fill="none" stroke="#8f96ff" stroke-width="1.5" /></svg>
-              </div>
-            ))}
-          </div>
-          <div class="top"><span>α β θ</span><span>t = 0.0 – 10.0 s</span></div>
-        </div>
+        <Image
+          class="portrait"
+          src={portrait}
+          alt={fa ? 'فاطمه خلیلی جلوی پوستر پژوهش EEG' : 'Fatemeh Khalili in front of her EEG research poster'}
+          widths={[420, 840]}
+          sizes="(max-width: 480px) 92vw, 420px"
+          loading="eager"
+        />
         <div class="now-card">
           <span>{a.nowLabel}</span>
           <b>{a.now}</b>

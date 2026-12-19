@@ -16,7 +16,7 @@ export type ArtCase = {
   order?: string[]; // filenames (without extension) to show first, in this order
   lede?: Bi; // big poster-style line
   text: Bi;
-  tone: 'paper' | 'yellow' | 'blue' | 'black';
+  tone: 'paper' | 'yellow' | 'blue' | 'black' | 'terminal';
   captions?: Record<string, Bi>;
 };
 
@@ -39,7 +39,7 @@ export const artCases: ArtCase[] = [
       fa: 'تیم گرافیک باشگاه را رهبری کردم و برای کارگاه‌ها و دو رویداد ترکیبی CTF و اتاق فرار، تصویر و معما ساختم. نسخه‌ی دوم با نام Escapachee را از پوستر تا کارت شناسایی برگزارکنندگان طراحی کردم.',
       en: 'I led the club’s graphic design team and made the visuals and puzzles for its workshops and two hybrid CTF and escape-room events. For the second edition, Escapachee, I designed everything from the poster to the organisers’ ID cards.',
     },
-    tone: 'paper',
+    tone: 'terminal',
     captions: {
       Poster: { fa: 'پوستر رویداد CTF: Escapachee Edition v.2', en: 'Event poster, CTF: Escapachee Edition v.2' },
       'ID Card': { fa: 'کارت شناسایی برگزارکنندگان', en: 'Organiser ID card' },
@@ -96,7 +96,7 @@ export const artCases: ArtCase[] = [
       en: 'Each event gets its own visual language: neon on a brick wall for a talk series, a software window for an industry challenge.',
     },
     tone: 'paper',
-    order: ['2026-12-19 23.54.27', '2026-12-19 23.53.59', '2026-12-19 23.54.19', '2026-12-19 23.54.42', '2026-12-19 23.54.51', '2026-12-19 23.55.04', 'A4 - 2'],
+    order: ['2026-12-19 23.54.27', 'IMG_20261220_003755_088', '2026-12-19 23.53.59', 'IMG_20261220_003739_281', '2026-12-19 23.54.19', '2026-12-19 23.54.42', '2026-12-19 23.54.51', '2026-12-19 23.55.04', 'A4 - 2'],
     captions: {
       '2026-12-19 23.53.59': { fa: 'دوره‌ی آموزش مقدماتی اندروید با کاتلین', en: 'Intro course: Android with Kotlin' },
       '2026-12-19 23.54.19': { fa: 'کارگاه آموزش CI/CD', en: 'CI/CD workshop' },
@@ -105,6 +105,8 @@ export const artCases: ArtCase[] = [
       '2026-12-19 23.54.51': { fa: 'باس (بازار ساینو)، چالش Qt و QML', en: 'BAAS (Sino Bazaar), a Qt/QML challenge' },
       '2026-12-19 23.55.04': { fa: 'i.4 Lab Arena، مسابقه‌ی بازی', en: 'i.4 Lab Arena, a gaming tournament' },
       'A4 - 2': { fa: 'پوستر انتخابات انجمن', en: 'Student association election poster' },
+      IMG_20261220_003755_088: { fa: 'دوره‌ی آموزش یادگیری عمیق', en: 'Deep learning crash course' },
+      IMG_20261220_003739_281: { fa: 'تک‌استک، شاخه‌ی DevOps', en: 'TechStack: DevOps track' },
     },
   },
   {

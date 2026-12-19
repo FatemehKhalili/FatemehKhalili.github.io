@@ -83,7 +83,10 @@ export const artPage = {
     contactTitle: 'پوستر بعدی را با هم بسازیم',
     contactNav: 'سفارش',
     painting: 'نقاشی',
-    paintingSub: 'کارهای دستی',
+    paintingSub: 'مداد، مداد رنگی، آبرنگ، اکریلیک و دیجیتال',
+    paintingFilter: 'فیلتر بر اساس تکنیک',
+    all: 'همه',
+    showAll: 'دیدن همه‌ی نقاشی‌ها',
     others: 'همکاری‌های دیگر',
   },
   en: {
@@ -99,7 +102,10 @@ export const artPage = {
     contactTitle: 'Let’s make the next poster together',
     contactNav: 'Commission',
     painting: 'Painting',
-    paintingSub: 'Hand-painted work',
+    paintingSub: 'Pencil, coloured pencil, watercolour, acrylic and digital',
+    paintingFilter: 'Filter by medium',
+    all: 'All',
+    showAll: 'See all paintings',
     others: 'Other collaborations',
   },
 } satisfies Record<Lang, Record<string, string>>;

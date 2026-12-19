@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { artCases, type ArtCase } from './art';
+import { featured as featuredPaintings } from './paintings';
 
 // Every picture inside /Portfolio/<folder>/ is picked up at build time.
 const files = import.meta.glob<{ default: ImageMetadata }>(
@@ -46,5 +47,20 @@ export const featured = (() => {
   return undefined;
 })();
 
-// Paintings: any folder named Painting, Paintings or نقاشی inside /Portfolio.
-export const paintingImages = all.filter((i) => /^(paintings?|نقاشی)$/i.test(i.folder.normalize('NFC')));
+// Paintings: /Portfolio/Paintings/<Medium>/<file>. Featured ones first, then by medium.
+const paintFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '/Portfolio/Paintings/*/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG,WEBP}',
+  { eager: true },
+);
+export type Painting = { src: ImageMetadata; stem: string; medium: string; featured: boolean };
+export const paintingImages: Painting[] = Object.entries(paintFiles)
+  .map(([path, mod]) => {
+    const parts = path.split('/');
+    const stem = parts[parts.length - 1].replace(/\.[^.]+$/, '');
+    return { src: mod.default, stem, medium: parts[parts.length - 2], featured: featuredPaintings.includes(stem) };
+  })
+  .sort((a, b) => {
+    const fa = featuredPaintings.indexOf(a.stem), fb = featuredPaintings.indexOf(b.stem);
+    if (fa >= 0 || fb >= 0) return (fa < 0 ? 999 : fa) - (fb < 0 ? 999 : fb);
+    return a.medium.localeCompare(b.medium) || a.stem.localeCompare(b.stem);
+  });
