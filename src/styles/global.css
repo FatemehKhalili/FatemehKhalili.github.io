@@ -485,6 +485,10 @@ html[lang='en'] .art-hero h1 {
 .art-hero .feature img {
   width: 100%;
   height: auto;
+  /* Trim the empty wall above her head. */
+  aspect-ratio: 1844 / 3640;
+  object-fit: cover;
+  object-position: 50% 100%;
 }
 @keyframes tilt {
   from {
