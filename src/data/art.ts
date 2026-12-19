@@ -16,7 +16,7 @@ export type ArtCase = {
   order?: string[]; // filenames (without extension) to show first, in this order
   lede?: Bi; // big poster-style line
   text: Bi;
-  tone: 'paper' | 'yellow' | 'blue' | 'black' | 'terminal' | 'kraft';
+  tone: 'paper' | 'yellow' | 'blue' | 'black' | 'terminal' | 'kraft' | 'scout';
   captions?: Record<string, Bi>;
 };
 
@@ -119,7 +119,7 @@ export const artCases: ArtCase[] = [
       fa: 'رابط یک اپ موبایل فارسی برای یک مدرسه، برای مدیریت تیم‌ها و اعضا: ورود، صفحه‌ی اصلی، ساخت تیم و نمودار حضور و غیاب.',
       en: 'The interface of a Persian mobile app for a school, for managing teams and members: sign-in, home screen, team creation and an attendance chart.',
     },
-    tone: 'blue',
+    tone: 'scout',
     layout: 'phones',
     order: ['login', 'HR Main', 'HR - New Team', 'Leader - Attendance Stats'],
     captions: {
