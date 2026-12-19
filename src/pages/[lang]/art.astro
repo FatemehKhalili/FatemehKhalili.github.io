@@ -1,0 +1,182 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import Arrow from '../../components/Arrow.astro';
+import { langs, url, site, telegramUrl, yearNow, digits, type Lang } from '../../data/site';
+import { ui, artPage } from '../../data/ui';
+import { artCases } from '../../data/art';
+import { imagesFor, captionFor, featured } from '../../data/artImages';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const p = artPage[lang];
+const fa = lang === 'fa';
+
+const og = featured ? await getImage({ src: featured.img.src, width: 1200, format: 'jpg' }) : undefined;
+
+// Build each case with its images and full-size versions for the lightbox.
+const cases = await Promise.all(
+  artCases.map(async (c, i) => {
+    const imgs = await Promise.all(
+      imagesFor(c).map(async (img) => ({
+        img,
+        alt: `${captionFor(c, img, lang)}، ${c.title[lang]}`.replace('،', fa ? '،' : ','),
+        caption: captionFor(c, img, lang),
+        full: (await getImage({ src: img.src, width: Math.min(img.src.width, 1800), format: 'webp' })).src,
+      })),
+    );
+    return { c, i, imgs };
+  }),
+);
+---
+<Base lang={lang} page="art/" theme="art" title={p.title} description={p.description} ogImage={og?.src}>
+  <header class="art-header">
+    <a class="logo" href={url(lang)}>{t.name}</a>
+    <nav aria-label={t.sectionsNav}>
+      <a href="#works">{p.works}</a>
+      <a class="dim" href={url(lang, 'academic/')}>{t.academic}</a>
+      <a href="#contact">{p.contactNav}</a>
+      <LangSwitch lang={lang} page="art/" />
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="art-hero">
+      <div class="copy">
+        <span class="kicker" aria-hidden="true">{p.kicker}</span>
+        <h1>{p.hero}</h1>
+        <p>{p.heroText}</p>
+      </div>
+      {featured && (
+        <div class="feature">
+          <Image
+            src={featured.img.src}
+            alt={captionFor(featured.c, featured.img, lang)}
+            widths={[400, 800]}
+            sizes="(max-width: 480px) 90vw, 400px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )}
+      <span class="ghost" aria-hidden="true">KHALILI</span>
+    </section>
+
+    <div id="works">
+      {cases.map(({ c, i, imgs }) => (
+        <section class={`case tone-${c.tone}`} id={c.id} aria-labelledby={`h-${c.id}`}>
+          <div class="case-head">
+            <h2 id={`h-${c.id}`}>
+              <span class="num" aria-hidden="true">{digits(String(i + 1).padStart(2, '0'), lang)}</span>
+              {c.title[lang]}
+            </h2>
+            <div class="case-meta">
+              <span class="role">{c.role[lang]}</span>
+              <span>{c.dates[lang]}</span>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-text">
+              {c.lede && (
+                <p class="lede">
+                  {c.lede[lang]} {c.id === 'apachee' && <code dir="ltr">HINT: XOR</code>}
+                </p>
+              )}
+              <p>{c.text[lang]}</p>
+              <p class="org">{c.org[lang]}</p>
+            </div>
+            {imgs.length ? (
+              <div class={`case-gallery${imgs.length === 1 ? ' solo' : ''}`}>
+                {imgs.map(({ img, alt, caption, full }) => (
+                  <figure class="art-fig">
+                    <button type="button" data-full={full} data-caption={caption} aria-label={`${caption}: ${fa ? 'نمایش بزرگ' : 'view larger'}`}>
+                      <Image src={img.src} alt={alt} widths={[400, 800, 1200]} sizes="(max-width: 860px) 92vw, 52vw" />
+                    </button>
+                    <figcaption>{caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <p class="soon">{t.soon}</p>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <p class="tools"><b>{p.tools}</b> <span class="ltr">{p.toolsList}</span></p>
+
+    <section class="art-contact" id="contact">
+      <p>{p.contactTitle}</p>
+      <div class="btns">
+        {site.email && <a class="btn-y" href={`mailto:${site.email}`}>{t.email}</a>}
+        <a class={site.email ? 'btn-o' : 'btn-y'} href={telegramUrl}>{t.telegram} <span class="ltr">@{site.telegram}</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="art-foot">
+    <span>© {yearNow(lang)} {t.name}</span>
+    <a href={url(lang, 'academic/')}>{t.academic} <Arrow /></a>
+  </footer>
+
+  <dialog class="lightbox" aria-label={p.works}>
+    <div class="lb-bar">
+      <span class="lb-cap"></span>
+      <button type="button" class="lb-close">{t.close}</button>
+    </div>
+    <div class="lb-stage"><img alt="" /></div>
+    <div class="lb-nav">
+      <button type="button" class="lb-prev">{t.prev}</button>
+      <button type="button" class="lb-next">{t.next}</button>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const img = dlg.querySelector('img')!;
+  const cap = dlg.querySelector('.lb-cap')!;
+  const items = Array.from(document.querySelectorAll<HTMLButtonElement>('.art-fig button'));
+  let at = 0;
+  let opener: HTMLElement | null = null;
+
+  function show(i: number) {
+    at = (i + items.length) % items.length;
+    const b = items[at];
+    img.src = b.dataset.full!;
+    img.alt = b.querySelector('img')?.alt ?? '';
+    cap.textContent = b.dataset.caption ?? '';
+  }
+  items.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      opener = b;
+      show(i);
+      dlg.showModal();
+    }),
+  );
+  const rtl = document.documentElement.dir === 'rtl';
+  dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+  dlg.querySelector('.lb-prev')!.addEventListener('click', () => show(at - 1));
+  dlg.querySelector('.lb-next')!.addEventListener('click', () => show(at + 1));
+  dlg.addEventListener('close', () => opener?.focus());
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || (e.target as HTMLElement).classList.contains('lb-stage')) dlg.close();
+  });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(at + (rtl ? -1 : 1));
+    if (e.key === 'ArrowLeft') show(at + (rtl ? 1 : -1));
+  });
+  let x0: number | null = null;
+  dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  dlg.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(at + ((dx < 0) !== rtl ? 1 : -1));
+    x0 = null;
+  });
+</script>

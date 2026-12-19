@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import Arrow from '../../components/Arrow.astro';
+import { langs, url, site, telegramUrl, yearNow, type Lang } from '../../data/site';
+import { ui, home } from '../../data/ui';
+import { featured } from '../../data/artImages';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const h = home[lang];
+const fa = lang === 'fa';
+---
+<Base lang={lang} page="" theme="home" title={h.title} description={h.description}>
+  <div class="home-top">
+    <header class="home-header">
+      <div class="home-name">
+        <span class="main">{t.name}</span>
+        <span class="other" lang={fa ? 'en' : 'fa'} dir={fa ? 'ltr' : 'rtl'}>{t.otherName}</span>
+      </div>
+      <LangSwitch lang={lang} page="" />
+    </header>
+    <p class="home-intro">{h.intro}</p>
+  </div>
+
+  <main id="main" class="split">
+    <a class="door door-art" href={url(lang, 'art/')}>
+      {featured && (
+        <div class="mini-poster" aria-hidden="true">
+          <Image src={featured.img.src} alt="" width={340} loading="eager" />
+        </div>
+      )}
+      <span class="ghost" aria-hidden="true">DESIGN</span>
+      <span class="big">{t.art}</span>
+      <span class="line">{h.artLine}</span>
+      <span class="cta">{h.artCta} <Arrow /></span>
+    </a>
+
+    <a class="door door-acad" href={url(lang, 'academic/')}>
+      <div class="mini-cv" aria-hidden="true">
+        <div class="rule"></div>
+        <div><span>2026</span><span>AI in orthopaedic planning</span></div>
+        <div><span>2025</span><span>EEG response to music</span></div>
+        <div><span>2025</span><span>PragmaBand, MEDIS 3rd place</span></div>
+      </div>
+      <span class="big">{t.academic}</span>
+      <span class="line">{h.acadLine}</span>
+      <span class="cta">{h.acadCta} <Arrow /></span>
+      <svg class="eeg" aria-hidden="true" viewBox="0 0 1400 120" preserveAspectRatio="none"><path d="M0 80 L180 80 L210 78 L230 40 L250 110 L270 66 L300 80 L520 80 L545 74 L565 14 L590 116 L612 58 L640 80 L860 80 L880 76 L900 46 L920 104 L940 70 L960 80 L1180 80 L1205 72 L1225 20 L1250 114 L1272 62 L1300 80 L1400 80" fill="none" stroke="#1d2bd8" stroke-width="2"/></svg>
+    </a>
+  </main>
+
+  <footer class="home-foot">
+    <span>© {yearNow(lang)} {t.name}</span>
+    <nav aria-label={t.sectionsNav}>
+      {site.email && <a href={`mailto:${site.email}`}>{t.email}</a>}
+      <a href={telegramUrl}>{t.telegram} <span class="ltr">@{site.telegram}</span></a>
+      <a href={site.github}>GitHub</a>
+      <a href={site.linkedin}>LinkedIn</a>
+    </nav>
+  </footer>
+</Base>

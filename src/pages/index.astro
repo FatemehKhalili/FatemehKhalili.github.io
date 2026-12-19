@@ -1,0 +1,23 @@
+---
+// Root: send visitors to Persian by default, English if their browser is not Persian.
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>فاطمه خلیلی | Fatemeh Khalili</title>
+    <link rel="canonical" href="https://fatemehkhalili.github.io/fa/" />
+    <link rel="alternate" hreflang="fa" href="https://fatemehkhalili.github.io/fa/" />
+    <link rel="alternate" hreflang="en" href="https://fatemehkhalili.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://fatemehkhalili.github.io/fa/" />
+    <script is:inline>
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'fa';
+      location.replace(/^fa\b/i.test(l) ? '/fa/' : '/en/');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/fa/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/fa/">فارسی</a> · <a href="/en/" lang="en">English</a></p>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+import { langs, url, type Lang, type PageKey } from '../data/site';
+import { ui } from '../data/ui';
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+---
+<nav class="lang-switch" aria-label={ui[lang].langNav}>
+  {langs.map((l) =>
+    l === lang ? (
+      <span aria-current="page" lang={l}><b>{l.toUpperCase()}</b></span>
+    ) : (
+      <a href={url(l, page)} lang={l} hreflang={l} title={ui[l].langName}>{l.toUpperCase()}</a>
+    )
+  )}
+</nav>

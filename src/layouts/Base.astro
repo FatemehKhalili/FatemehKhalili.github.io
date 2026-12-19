@@ -1,0 +1,59 @@
+---
+import '@fontsource/vazirmatn/300.css';
+import '@fontsource/vazirmatn/400.css';
+import '@fontsource/vazirmatn/600.css';
+import '@fontsource/vazirmatn/700.css';
+import '@fontsource/lalezar/400.css';
+import '@fontsource/anton/400.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/inter-tight/600.css';
+import '@fontsource/inter-tight/700.css';
+import '@fontsource/markazi-text/700.css';
+import '../styles/global.css';
+import { langs, url, type Lang, type PageKey } from '../data/site';
+import { ui } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description: string;
+  theme: 'home' | 'art' | 'academic';
+  ogImage?: string;
+}
+
+const { lang, page, title, description, theme, ogImage } = Astro.props;
+const t = ui[lang];
+const dir = lang === 'fa' ? 'rtl' : 'ltr';
+const canonical = new URL(url(lang, page), Astro.site);
+const og = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(url(l, page), Astro.site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(url('fa', page), Astro.site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={lang === 'fa' ? 'fa_IR' : 'en_US'} />
+    {og && <meta property="og:image" content={og} />}
+    <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
+    <meta name="theme-color" content={theme === 'art' ? '#2337c6' : '#ffffff'} />
+  </head>
+  <body class={`theme-${theme}`}>
+    <a class="skip" href="#main">{t.skip}</a>
+    <slot />
+  </body>
+</html>

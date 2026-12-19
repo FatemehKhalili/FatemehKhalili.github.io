@@ -1,0 +1,184 @@
+---
+import Base from '../../layouts/Base.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import Arrow from '../../components/Arrow.astro';
+import { langs, url, site, telegramUrl, yearNow, type Lang } from '../../data/site';
+import { ui } from '../../data/ui';
+import { academic } from '../../data/academic';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const a = academic[lang];
+const fa = lang === 'fa';
+
+// Five EEG-like channels for the hero "scope", generated once at build time.
+function wave(seed: number) {
+  let d = 'M0 23';
+  let s = seed;
+  for (let x = 6; x <= 300; x += 6) {
+    s = (s * 9301 + 49297) % 233280;
+    const r = s / 233280;
+    const spike = r > 0.93 ? (r - 0.9) * 260 : 0;
+    const y = 23 + Math.sin(x / (6 + seed)) * 7 + (r - 0.5) * 10 + (seed % 2 ? spike : -spike);
+    d += ` L${x} ${Math.max(2, Math.min(44, y)).toFixed(1)}`;
+  }
+  return d;
+}
+const channels = ['Fp1', 'Fz', 'C3', 'Pz', 'O2'].map((name, i) => ({ name, d: wave(i + 3) }));
+---
+<Base lang={lang} page="academic/" theme="academic" title={a.title} description={a.description}>
+  <header class="ac-header">
+    <a class="logo" href={url(lang)}><span class="mark" aria-hidden="true">FK</span>{t.name}</a>
+    <nav aria-label={t.sectionsNav}>
+      <a href="#research">{a.nav.research}</a>
+      <a href="#experience">{a.nav.experience}</a>
+      <a href="#projects">{a.nav.projects}</a>
+      <a href="#education">{a.nav.education}</a>
+      <a class="dim" href={url(lang, 'art/')}>{t.art}</a>
+      <LangSwitch lang={lang} page="academic/" />
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="ac-hero">
+      <div class="copy">
+        <h1>{a.heroTitle}</h1>
+        <p>{a.heroText}</p>
+        <div class="chips">
+          {site.cvPdf && <a class="chip-main" href={site.cvPdf} download>{a.cv}</a>}
+          {site.email && <a class={site.cvPdf ? 'chip' : 'chip-main'} href={`mailto:${site.email}`}>{t.email}</a>}
+          <a class="chip" href={site.github}>GitHub</a>
+          <a class="chip" href={site.linkedin}>LinkedIn</a>
+          <a class="chip" href={telegramUrl}>{t.telegram} <span class="ltr">@{site.telegram}</span></a>
+        </div>
+      </div>
+      <div class="side">
+        <div class="scope" aria-hidden="true">
+          <div class="top"><span class="rec">EEG · 256 Hz</span><span>music_stimulus_03</span></div>
+          <div class="chs">
+            {channels.map((c) => (
+              <div class="ch">
+                <span>{c.name}</span>
+                <svg viewBox="0 0 300 46" preserveAspectRatio="none"><path d={c.d} fill="none" stroke="#8f96ff" stroke-width="1.5" /></svg>
+              </div>
+            ))}
+          </div>
+          <div class="top"><span>α β θ</span><span>t = 0.0 – 10.0 s</span></div>
+        </div>
+        <div class="now-card">
+          <span>{a.nowLabel}</span>
+          <b>{a.now}</b>
+        </div>
+      </div>
+      <svg class="ecg" aria-hidden="true" viewBox="0 0 1400 160" preserveAspectRatio="none"><path d="M0 110 L180 110 L210 108 L230 60 L250 140 L270 96 L300 110 L520 110 L545 104 L565 30 L590 150 L612 88 L640 110 L860 110 L880 106 L900 70 L920 130 L940 100 L960 110 L1180 110 L1205 102 L1225 40 L1250 146 L1272 92 L1300 110 L1400 110" fill="none" stroke="#1d2bd8" stroke-width="2" opacity="0.35" /></svg>
+    </section>
+
+    <section class="focus" aria-label={fa ? 'حوزه‌های پژوهشی' : 'Research interests'}>
+      {a.focus.map((f) => (
+        <div>
+          {f.icon === 'signal' && <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2"><path d="M2 22h8l3-10 5 18 4-14 3 6h13" /></svg>}
+          {f.icon === 'image' && <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="32" height="32" rx="4" /><path d="M4 16h32M16 4v32" /><circle cx="26" cy="26" r="5" /></svg>}
+          {f.icon === 'heart' && <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2"><path d="M20 34s-14-8-14-18a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 10-14 18-14 18z" /></svg>}
+          <div><h3>{f.title}</h3><p>{f.text}</p></div>
+        </div>
+      ))}
+    </section>
+
+    <section class="ac-section" id="research">
+      <h2>{a.researchTitle}</h2>
+      <div class="cards">
+        {a.research.map((r) => (
+          <article class="rcard">
+            {r.art === 'eeg' ? (
+              <div class="art eeg" aria-hidden="true"><svg width="80%" height="90" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 45 C20 20 30 70 50 45 S80 15 100 45 S130 80 150 45 S180 25 200 45 S230 70 250 45 S280 10 300 45 S330 75 350 45 S380 30 400 45" fill="none" stroke="#7d88ff" stroke-width="2.5" /><path d="M0 60 C25 50 35 75 60 60 S95 45 120 60 S160 80 190 60 S230 48 260 60 S300 78 330 60 S370 50 400 60" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="1.5" /></svg></div>
+            ) : (
+              <div class="art grid" aria-hidden="true"><svg width="220" height="110" viewBox="0 0 220 110"><g fill="#1d2bd8">{Array.from({ length: 17 }, (_, k) => <circle cx={20 + (k % 7) * 30} cy={20 + Math.floor(k / 7) * 35} r="6" />)}</g><g fill="none" stroke="#1d2bd8" stroke-width="2">{[110, 140, 170, 200].map((x) => <circle cx={x} cy="90" r="6" />)}</g></svg></div>
+            )}
+            <div class="body">
+              <span class="tag">{r.tag}</span>
+              <h3>{r.title}</h3>
+              <p class="muted">{r.text}</p>
+              {r.cite && <p class="cite" lang="en">{r.cite}</p>}
+              {r.link && <a class="go" href={r.link.href}>{r.link.label} <Arrow /></a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ac-section" id="experience">
+      <div class="two-col">
+        <h2>{a.experienceTitle}</h2>
+        <ol class="timeline">
+          {a.experience.map((e) => (
+            <li>
+              <span class="when">{e.when}</span>
+              <h3>{e.title}{e.org && <span class="muted" style="font-weight:400">{fa ? '، ' : ', '}{e.org}</span>}</h3>
+              {e.text && <p class="muted">{e.text}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="ac-section tint" id="projects">
+      <h2>{a.projectsTitle}</h2>
+      <div class="pcards">
+        {a.projects.map((p) => (
+          <article class="pcard">
+            <span class={`big${p.accent ? ' accent' : ''}`}>{p.big}</span>
+            <h3>{p.title}</h3>
+            <p class="muted">{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ac-section" id="education">
+      <div class="triple">
+        <div>
+          <h2>{a.educationTitle}</h2>
+          <ul class="plain-list">
+            {a.education.map((e) => (
+              <li><span class="small">{e.when}</span><h3>{e.title}</h3><p class="muted">{e.org}</p>{e.text && <p class="small">{e.text}</p>}</li>
+            ))}
+          </ul>
+          <h2>{a.trainingTitle}</h2>
+          <ul class="plain-list">
+            {a.training.map((e) => (
+              <li><span class="small">{e.when}</span><h3 lang={fa && /^[A-Za-z]/.test(e.title) ? 'en' : undefined}>{e.title}</h3><p class="muted">{e.org}</p></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>{a.leadershipTitle}</h2>
+          <ul class="plain-list">
+            {a.leadership.map((e) => (
+              <li><span class="small">{e.when}</span><h3>{e.title}</h3><p class="muted">{e.org}</p></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>{a.skillsTitle}</h2>
+          <div class="skills">{a.skills.map((s) => <span>{s}</span>)}</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="ac-contact" id="contact">
+    <p>{a.contactTitle}</p>
+    <div class="chips">
+      {site.email && <a class="chip-main" href={`mailto:${site.email}`}>{t.email}</a>}
+      <a class={site.email ? 'chip' : 'chip-main'} href={telegramUrl}>{t.telegram} <span class="ltr">@{site.telegram}</span></a>
+      <a class="chip" href={site.linkedin}>LinkedIn</a>
+    </div>
+  </section>
+  <footer class="ac-foot">
+    <span>© {yearNow(lang)} {t.name}</span>
+    <a href={url(lang, 'art/')}>{t.art} <Arrow /></a>
+  </footer>
+</Base>
