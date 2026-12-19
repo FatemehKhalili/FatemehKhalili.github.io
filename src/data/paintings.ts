@@ -48,9 +48,9 @@ export const featured = quality.slice(0, 12);
 export const mediumOrder: Record<string, string[]> = {
   Digital: [
     'IMG_20261220_002814_244', // night balcony
-    'IMG_20261220_002201_033', // pink panther
     'IMG_20261220_002834_856', // woman on a chair
     'IMG_20261220_002603_767', // girl with a sandwich
+    'IMG_20261220_002201_033', // pink panther
   ],
   Colorpencil: [
     'IMG_20261220_002019_395',
