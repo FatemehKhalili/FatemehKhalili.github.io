@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { artCases, type ArtCase } from './art';
-import { featured as featuredPaintings, mediumOrder } from './paintings';
+import { featured as featuredPaintings, quality, mediumOrder } from './paintings';
 
 // Every picture inside /Portfolio/<folder>/ is picked up at build time.
 const files = import.meta.glob<{ default: ImageMetadata }>(
@@ -60,7 +60,7 @@ export const paintingImages: Painting[] = Object.entries(paintFiles)
     return { src: mod.default, stem, medium: parts[parts.length - 2], featured: featuredPaintings.includes(stem) };
   })
   .sort((a, b) => {
-    const fa = featuredPaintings.indexOf(a.stem), fb = featuredPaintings.indexOf(b.stem);
+    const fa = quality.indexOf(a.stem), fb = quality.indexOf(b.stem);
     if (fa >= 0 || fb >= 0) return (fa < 0 ? 999 : fa) - (fb < 0 ? 999 : fb);
     return a.medium.localeCompare(b.medium) || mediumRank(a) - mediumRank(b) || a.stem.localeCompare(b.stem);
   });
