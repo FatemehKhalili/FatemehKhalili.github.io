@@ -67,18 +67,16 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
         <h1>{p.hero}</h1>
         <p>{p.heroText}</p>
       </div>
-      {featured && (
-        <div class="feature">
-          <Image
-            src={featured.img.src}
-            alt={captionFor(featured.c, featured.img, lang)}
-            widths={[400, 800]}
-            sizes="(max-width: 480px) 90vw, 400px"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-      )}
+      <div class="feature">
+        <Image
+          src={artPortrait}
+          alt={fa ? 'فاطمه خلیلی با کارت رویداد CTF' : 'Fatemeh Khalili wearing her CTF event badge'}
+          widths={[400, 800]}
+          sizes="(max-width: 480px) 90vw, 400px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
       <span class="ghost" aria-hidden="true">KHALILI</span>
     </section>
 
@@ -169,9 +167,6 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
     <p class="tools"><b>{p.tools}</b> <span class="ltr">{p.toolsList}</span></p>
 
     <section class="art-contact" id="contact">
-      <figure class="contact-photo">
-        <Image src={artPortrait} alt={fa ? 'فاطمه خلیلی با کارت رویداد CTF' : 'Fatemeh Khalili wearing her CTF event badge'} widths={[300, 600]} sizes="300px" />
-      </figure>
       <p>{p.contactTitle}</p>
       <div class="btns">
         {site.email && <a class="btn-y" href={`mailto:${site.email}`}>{t.email}</a>}
