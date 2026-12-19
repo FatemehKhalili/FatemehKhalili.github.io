@@ -96,7 +96,7 @@ export const artCases: ArtCase[] = [
       en: 'Each event gets its own visual language: neon on a brick wall for a talk series, a software window for an industry challenge.',
     },
     tone: 'paper',
-    order: ['2026-12-19 23.54.27', 'IMG_20261220_003755_088', '2026-12-19 23.53.59', 'IMG_20261220_003739_281', '2026-12-19 23.54.19', '2026-12-19 23.54.42', '2026-12-19 23.54.51', '2026-12-19 23.55.04', 'A4 - 2'],
+    order: ['2026-12-19 23.54.51', 'IMG_20261220_003755_088', '2026-12-19 23.53.59', 'IMG_20261220_003739_281', '2026-12-19 23.54.19', '2026-12-19 23.54.42', 'A4 - 2', '2026-12-19 23.55.04', '2026-12-19 23.54.27'],
     captions: {
       '2026-12-19 23.53.59': { fa: 'دوره‌ی آموزش مقدماتی اندروید با کاتلین', en: 'Intro course: Android with Kotlin' },
       '2026-12-19 23.54.19': { fa: 'کارگاه آموزش CI/CD', en: 'CI/CD workshop' },
