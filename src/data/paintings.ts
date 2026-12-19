@@ -28,6 +28,23 @@ export const featured = [
   'IMG_20261220_001647_908', // eye
 ];
 
+// Order inside one medium, used when that medium's filter is picked.
+export const mediumOrder: Record<string, string[]> = {
+  Colorpencil: [
+    'IMG_20261220_002019_395',
+    'IMG_20261220_003449_151',
+    'IMG_20261220_003357_594',
+    'IMG_20261220_001624_401',
+    'IMG_20261220_001724_594',
+    'IMG_20261220_002907_768',
+    'IMG_20261220_002435_500',
+    'IMG_20261220_003818_611',
+    'IMG_20261220_001917_828',
+    'IMG_20261220_001829_618',
+    'IMG_20261220_002302_107',
+  ],
+};
+
 export const alt: Record<string, Bi> = {
   IMG_20261220_001550_619: { fa: 'دختر بچه‌ای که خرگوشی را می‌بوسد', en: 'A little girl kissing a rabbit' },
   IMG_20261220_010426_511: { fa: 'پرنده‌ها و گل‌های رنگارنگ', en: 'Colourful birds among flowers' },

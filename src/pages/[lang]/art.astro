@@ -7,7 +7,7 @@ import Arrow from '../../components/Arrow.astro';
 import { langs, url, site, telegramUrl, yearNow, digits, type Lang } from '../../data/site';
 import { ui, artPage } from '../../data/ui';
 import { artCases } from '../../data/art';
-import { imagesFor, captionFor, featured, paintingImages } from '../../data/artImages';
+import { imagesFor, captionFor, featured, paintingImages, mediumRank } from '../../data/artImages';
 import { media, alt as paintingAlt } from '../../data/paintings';
 
 export function getStaticPaths() {
@@ -133,8 +133,8 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
           ))}
         </div>
         <div class="painting-wall" data-collapsed={hiddenCount > 0 ? 'true' : undefined}>
-          {paintings.map(({ img, caption, alt, full }) => (
-            <figure class="art-fig" data-medium={img.medium} data-extra={img.featured ? undefined : 'true'}>
+          {paintings.map(({ img, caption, alt, full }, n) => (
+            <figure class="art-fig" data-medium={img.medium} data-i={n} data-rank={mediumRank(img)} data-extra={img.featured ? undefined : 'true'}>
               <button type="button" data-full={full} data-caption={`${alt} · ${caption}`} aria-label={`${alt}، ${caption}: ${fa ? 'نمایش بزرگ' : 'view larger'}`}>
                 <Image src={img.src} alt={alt} widths={[400, 800, 1200]} sizes="(max-width: 860px) 92vw, 33vw" />
               </button>
@@ -199,7 +199,8 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
   const cap = dlg.querySelector('.lb-cap')!;
   const all = Array.from(document.querySelectorAll<HTMLButtonElement>('.art-fig button'));
   let items = all;
-  const visible = () => all.filter((b) => b.offsetParent !== null);
+  const visible = () =>
+    Array.from(document.querySelectorAll<HTMLButtonElement>('.art-fig button')).filter((b) => b.offsetParent !== null);
   let at = 0;
   let opener: HTMLElement | null = null;
 
@@ -235,9 +236,13 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
         wall?.removeAttribute('data-collapsed');
         more?.remove();
       }
-      wall?.querySelectorAll<HTMLElement>('figure').forEach((fig) => {
+      const figs = Array.from(wall?.querySelectorAll<HTMLElement>('figure') ?? []);
+      figs.forEach((fig) => {
         fig.hidden = !!m && fig.dataset.medium !== m;
       });
+      // One medium: show it in its own order. All: back to the wall's order.
+      const key = (f: HTMLElement) => Number(m ? f.dataset.rank : f.dataset.i) * 1000 + Number(f.dataset.i);
+      figs.sort((a, b) => key(a) - key(b)).forEach((f) => wall?.append(f));
     }),
   );
   const rtl = document.documentElement.dir === 'rtl';

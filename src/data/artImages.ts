@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { artCases, type ArtCase } from './art';
-import { featured as featuredPaintings } from './paintings';
+import { featured as featuredPaintings, mediumOrder } from './paintings';
 
 // Every picture inside /Portfolio/<folder>/ is picked up at build time.
 const files = import.meta.glob<{ default: ImageMetadata }>(
@@ -62,5 +62,11 @@ export const paintingImages: Painting[] = Object.entries(paintFiles)
   .sort((a, b) => {
     const fa = featuredPaintings.indexOf(a.stem), fb = featuredPaintings.indexOf(b.stem);
     if (fa >= 0 || fb >= 0) return (fa < 0 ? 999 : fa) - (fb < 0 ? 999 : fb);
-    return a.medium.localeCompare(b.medium) || a.stem.localeCompare(b.stem);
+    return a.medium.localeCompare(b.medium) || mediumRank(a) - mediumRank(b) || a.stem.localeCompare(b.stem);
   });
+
+// Position of a painting inside its medium: the listed order first, then filename order.
+export function mediumRank(p: { stem: string; medium: string }) {
+  const k = mediumOrder[p.medium]?.indexOf(p.stem) ?? -1;
+  return k < 0 ? 999 : k;
+}
