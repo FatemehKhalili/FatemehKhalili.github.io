@@ -912,12 +912,11 @@ html[lang='en'] .contact-photo {
   color: var(--paper);
 }
 .painting-wall {
-  columns: 3 260px;
-  column-gap: var(--s4);
-}
-.painting-wall .art-fig {
-  break-inside: avoid;
-  margin-bottom: var(--s5);
+  /* Row by row, so the order reads across (right to left in Persian). */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--s5) var(--s4);
+  align-items: center;
 }
 .painting-wall .art-fig button,
 .painting-wall .art-fig:nth-child(3n + 2) button {

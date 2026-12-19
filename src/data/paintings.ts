@@ -13,23 +13,22 @@ export const media: Record<string, Bi> = {
   Watercolor: { fa: 'آبرنگ', en: 'Watercolour' },
 };
 
-// Order of the "All" view, strongest first. The first 12 show before "Show all".
+// Order of the "All" view, row by row (right to left in Persian), as Fatima set it. The first 12 show before "Show all".
 export const quality = [
+  'IMG_20261220_002019_395', // woman in a fur coat
   'IMG_20261220_003449_151', // boy with a water cube
   'IMG_20261220_001624_401', // astronaut helmet full of flowers
   'IMG_20261220_002814_244', // night balcony
-  'IMG_20261220_002039_820', // wolf
   'IMG_20261220_002653_329', // magnolia face
   'IMG_20261220_002907_768', // woman in a red dress on kraft
-  'IMG_20261220_002019_395', // woman in a fur coat
-  'IMG_20261220_003020_705', // angel on a stool
-  'IMG_20261220_010426_511', // birds and flowers
   'IMG_20261220_001550_619', // girl kissing a rabbit
-  'IMG_20261220_002954_206', // flower face on kraft
-  'IMG_20261220_001647_908', // eye
+  'IMG_20261220_010426_511', // birds and flowers
+  'IMG_20261220_002039_820', // wolf
   'IMG_20261220_003357_594', // bear with a yellow umbrella
   'IMG_20261220_002435_500', // man in a hat
   'IMG_20261220_001917_828', // hair with pomegranates
+  'IMG_20261220_002954_206', // flower face on kraft
+  'IMG_20261220_001647_908', // eye
   'IMG_20261220_003108_117', // blue butterfly
   'IMG_20261220_002834_856', // woman on a chair
   'IMG_20261220_003818_611', // the great wave
@@ -41,6 +40,7 @@ export const quality = [
   'IMG_20261220_002743_949', // butterfly on black
   'IMG_20261220_002603_767', // girl with a sandwich
   'IMG_20261220_002201_033', // pink panther
+  'IMG_20261220_003020_705', // angel on a stool
 ];
 export const featured = quality.slice(0, 12);
 
