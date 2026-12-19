@@ -3,7 +3,7 @@
 
 export const site = {
   // Contact email shown on the site. Leave empty to hide the email buttons.
-  email: '',
+  email: 'f.fatemeh.khalili@gmail.com',
   telegram: 'Fatimah_Khalili',
   github: 'https://github.com/FatemehKhalili',
   linkedin: 'https://www.linkedin.com/in/fatemeh-khalili-059a9b197/',
