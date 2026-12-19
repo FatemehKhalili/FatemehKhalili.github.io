@@ -857,6 +857,34 @@ html[lang='en'] .contact-photo {
   color: var(--term-dim);
 }
 
+/* Eligma case: kraft paper and typewriter colours from its poster */
+.case.tone-kraft {
+  --el-red: #c45c55;
+  --el-sage: #7d9a78;
+  --el-slate: #3f4b52;
+  background:
+    repeating-linear-gradient(0deg, rgb(63 75 82 / 0.05) 0 1px, transparent 1px 22px),
+    #d4ba98;
+  color: var(--el-slate);
+}
+.case.tone-kraft .case-head {
+  border-bottom-color: var(--el-red);
+}
+.case.tone-kraft .case-head h2 .num {
+  color: var(--el-red);
+}
+.case.tone-kraft .case-meta .role,
+.case.tone-kraft .case-text .lede {
+  color: #7a2e2a;
+}
+.case.tone-kraft .art-fig button,
+.case.tone-kraft .art-fig:nth-child(3n + 2) button {
+  box-shadow: 10px 10px 0 var(--el-sage);
+}
+.case.tone-kraft figcaption {
+  color: var(--el-slate);
+}
+
 /* Painting wall */
 .painting {
   padding: var(--s8) var(--gutter);

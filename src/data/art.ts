@@ -16,7 +16,7 @@ export type ArtCase = {
   order?: string[]; // filenames (without extension) to show first, in this order
   lede?: Bi; // big poster-style line
   text: Bi;
-  tone: 'paper' | 'yellow' | 'blue' | 'black' | 'terminal';
+  tone: 'paper' | 'yellow' | 'blue' | 'black' | 'terminal' | 'kraft';
   captions?: Record<string, Bi>;
 };
 
@@ -56,8 +56,8 @@ export const artCases: ArtCase[] = [
     dates: { fa: 'اسفند ۱۴۰۲', en: 'Mar 2024' },
     role: { fa: 'طراح گرافیک', en: 'Graphic designer' },
     text: {
-      fa: 'پوستر و کارت‌های شناسایی تیم برگزاری مسابقه‌ی برنامه‌نویسی ACM Local 2024 در دانشگاه صنعتی اصفهان. مکعب سه‌رنگی که روی سه وجهش حروف A، C و M نقش بسته، شخصیت اصلی هویت این دوره است.',
-      en: 'Poster and team ID cards for the ACM Local 2024 programming contest at Isfahan University of Technology. A three-colour cube with the letters A, C and M on its faces carries the identity of this edition.',
+      fa: 'پوستر و کارت‌های شناسایی تیم برگزاری مسابقه‌ی برنامه‌نویسی ACM Local 2024 در دانشگاه صنعتی اصفهان. مکعبی که حروف ACM روی سه وجهش نقش بسته و رنگ‌هایش از سه رنگ اصلی ACM الهام گرفته، شخصیت اصلی هویت این دوره است.',
+      en: 'Poster and team ID cards for the ACM Local 2024 programming contest at Isfahan University of Technology. A cube with the letters ACM on its three faces, coloured after ACM’s three main colours, carries the identity of this edition.',
     },
     tone: 'black',
     captions: {
@@ -76,7 +76,7 @@ export const artCases: ArtCase[] = [
       fa: 'پوستر و کارت شناسایی تیم برگزاری مسابقه‌ی کدنویسی مبهم Eligma.',
       en: 'Poster and staff ID card for Eligma, an obfuscated-code programming contest.',
     },
-    tone: 'yellow',
+    tone: 'kraft',
     captions: {
       'A4 - 2': { fa: 'پوستر مسابقه‌ی Eligma', en: 'Eligma contest poster' },
       'Staff - 0': { fa: 'کارت شناسایی تیم برگزاری', en: 'Staff ID card' },
