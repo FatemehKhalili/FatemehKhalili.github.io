@@ -11,6 +11,8 @@
 | `Portfolio/CTF` | CTF x EscapeRoom (APACHEE) |
 | `Portfolio/Rasta` | آموزش با تصویر (رستا) |
 | `Portfolio/Karsoogh` | کارسوق مهرگان |
+| `Portfolio/ACM` | ACM Local 2024 |
+| `Portfolio/Scout` | Scout (طراحی رابط اپ) |
 | `Portfolio/AICup` | AICup |
 
 - فرمت‌ها: PNG، JPG، WebP. ترتیب نمایش بر اساس اسم فایل است (مثلاً `01 Poster.png`). فایلی که اسمش Poster دارد اول می‌آید.

@@ -19,7 +19,14 @@ const all: ArtImage[] = Object.entries(files)
 
 export function imagesFor(c: ArtCase): ArtImage[] {
   const list = all.filter((i) => i.folder.toLowerCase() === c.folder.toLowerCase());
-  // A file named like "Poster" or starting with "01" leads; otherwise keep filename order.
+  if (c.order) {
+    const rank = (s: string) => {
+      const k = c.order!.indexOf(s);
+      return k < 0 ? c.order!.length : k;
+    };
+    return list.sort((a, b) => rank(a.stem) - rank(b.stem));
+  }
+  // A file named like "Poster" leads; otherwise keep filename order.
   const lead = list.findIndex((i) => /poster/i.test(i.stem));
   if (lead > 0) list.unshift(...list.splice(lead, 1));
   return list;

@@ -76,7 +76,7 @@ const cases = await Promise.all(
             </h2>
             <div class="case-meta">
               <span class="role">{c.role[lang]}</span>
-              <span>{c.dates[lang]}</span>
+              {c.dates && <span>{c.dates[lang]}</span>}
             </div>
           </div>
           <div class="case-body">
@@ -90,7 +90,7 @@ const cases = await Promise.all(
               <p class="org">{c.org[lang]}</p>
             </div>
             {imgs.length ? (
-              <div class={`case-gallery${imgs.length === 1 ? ' solo' : ''}`}>
+              <div class={`case-gallery${imgs.length === 1 ? ' solo' : ''}${c.layout === 'phones' ? ' phones' : ''}`}>
                 {imgs.map(({ img, alt, caption, full }) => (
                   <figure class="art-fig">
                     <button type="button" data-full={full} data-caption={caption} aria-label={`${caption}: ${fa ? 'نمایش بزرگ' : 'view larger'}`}>

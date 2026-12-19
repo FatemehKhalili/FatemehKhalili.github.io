@@ -10,8 +10,10 @@ export type ArtCase = {
   folder: string; // subfolder of /Portfolio
   title: Bi;
   org: Bi;
-  dates: Bi;
+  dates?: Bi;
   role: Bi;
+  layout?: 'phones'; // equal columns for app screens
+  order?: string[]; // filenames (without extension) to show first, in this order
   lede?: Bi; // big poster-style line
   text: Bi;
   tone: 'paper' | 'yellow' | 'blue' | 'black';
@@ -44,6 +46,46 @@ export const artCases: ArtCase[] = [
     },
   },
   {
+    id: 'acm',
+    folder: 'ACM',
+    title: { fa: 'ACM Local 2024', en: 'ACM Local 2024' },
+    org: {
+      fa: 'شاخه‌ی دانشجویی ACM دانشگاه صنعتی اصفهان',
+      en: 'ACM Student Chapter, Isfahan University of Technology',
+    },
+    dates: { fa: 'اسفند ۱۴۰۲', en: 'Mar 2024' },
+    role: { fa: 'طراح گرافیک', en: 'Graphic designer' },
+    text: {
+      fa: 'پوستر و کارت‌های شناسایی تیم برگزاری مسابقه‌ی برنامه‌نویسی ACM Local 2024 در دانشگاه صنعتی اصفهان. مکعب سه‌رنگ U، A و M شخصیت اصلی هویت این دوره است.',
+      en: 'Poster and team ID cards for the ACM Local 2024 programming contest at Isfahan University of Technology. A three-colour cube spelling U, A and M carries the identity of this edition.',
+    },
+    tone: 'black',
+    captions: {
+      Poster: { fa: 'پوستر ACM Local 2024', en: 'ACM Local 2024 poster' },
+      'ID Card': { fa: 'کارت شناسایی تیم برگزاری', en: 'Organising team ID card' },
+    },
+  },
+  {
+    id: 'scout',
+    folder: 'Scout',
+    title: { fa: 'Scout', en: 'Scout' },
+    org: { fa: 'طراحی رابط کاربری اپلیکیشن موبایل', en: 'Mobile app interface design' },
+    role: { fa: 'طراحی رابط کاربری', en: 'UI design' },
+    text: {
+      fa: 'رابط یک اپ موبایل فارسی برای مدیریت تیم‌ها و اعضا: ورود، صفحه‌ی اصلی، ساخت تیم و نمودار حضور و غیاب.',
+      en: 'The interface of a Persian mobile app for managing teams and members: sign-in, home screen, team creation and an attendance chart.',
+    },
+    tone: 'yellow',
+    layout: 'phones',
+    order: ['login', 'HR Main', 'HR - New Team', 'Leader - Attendance Stats'],
+    captions: {
+      login: { fa: 'ورود', en: 'Sign-in' },
+      'HR Main': { fa: 'صفحه‌ی اصلی', en: 'Home screen' },
+      'HR - New Team': { fa: 'ساخت تیم جدید', en: 'New team' },
+      'Leader - Attendance Stats': { fa: 'نمودار حضور تیم', en: 'Team attendance chart' },
+    },
+  },
+  {
     id: 'rasta',
     folder: 'Rasta',
     title: { fa: 'آموزش با تصویر', en: 'Teaching with pictures' },
@@ -57,7 +99,7 @@ export const artCases: ArtCase[] = [
       fa: 'برای رستا محتوای بصری آموزشی طراحی کردم تا مفهوم‌ها برای دانش‌آموزها ساده‌تر دیده شوند. از سال ۱۴۰۱ منتور همین برنامه هم بودم.',
       en: 'I designed educational visuals for Rasta so that ideas were easier for students to see. From 2022 I was also a mentor on the programme.',
     },
-    tone: 'yellow',
+    tone: 'paper',
   },
   {
     id: 'karsoogh',
@@ -70,7 +112,7 @@ export const artCases: ArtCase[] = [
       fa: 'سه سال طراح گرافیک کارسوق مهرگان بودم؛ اولین همکاری طولانی‌ام در طراحی.',
       en: 'Three years as graphic designer for Karsoogh Mehregan, my first long design collaboration.',
     },
-    tone: 'paper',
+    tone: 'yellow',
   },
   {
     id: 'aicup',

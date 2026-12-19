@@ -72,7 +72,7 @@ export const home = {
 export const artPage = {
   fa: {
     title: 'هنر و طراحی | فاطمه خلیلی',
-    description: 'پرونده‌ی آثار گرافیک فاطمه خلیلی: پوستر، هویت رویداد و محتوای بصری آموزشی برای APACHEE، رستا، کارسوق مهرگان و AICup.',
+    description: 'پرونده‌ی آثار گرافیک فاطمه خلیلی: پوستر، هویت رویداد و محتوای بصری آموزشی و طراحی رابط کاربری برای APACHEE، ACM، رستا، کارسوق مهرگان و AICup.',
     kicker: 'GRAPHIC WORKS',
     hero: 'طراحی',
     heroText: 'پوستر، هویت رویداد و تصویر برای آموزش؛ شش سال کار برای انجمن‌ها، مسابقه‌ها و رویدادهای علمی.',
@@ -85,7 +85,7 @@ export const artPage = {
   },
   en: {
     title: 'Art & Design | Fatemeh Khalili',
-    description: 'Graphic design case files by Fatemeh Khalili: posters, event identities and educational visuals for APACHEE, Rasta, Karsoogh Mehregan and AICup.',
+    description: 'Graphic design case files by Fatemeh Khalili: posters, event identities and educational visuals and UI design for APACHEE, ACM, Rasta, Karsoogh Mehregan and AICup.',
     kicker: 'GRAPHIC WORKS',
     hero: 'DESIGN',
     heroText: 'Posters, event identities and pictures for teaching: six years of work for student clubs, competitions and science events.',
