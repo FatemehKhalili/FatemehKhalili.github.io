@@ -30,6 +30,12 @@ export const featured = [
 
 // Order inside one medium, used when that medium's filter is picked.
 export const mediumOrder: Record<string, string[]> = {
+  Digital: [
+    'IMG_20261220_002814_244', // night balcony
+    'IMG_20261220_002603_767', // girl with a sandwich
+    'IMG_20261220_002201_033', // pink panther
+    'IMG_20261220_002834_856', // woman on a chair
+  ],
   Colorpencil: [
     'IMG_20261220_002019_395',
     'IMG_20261220_003449_151',
