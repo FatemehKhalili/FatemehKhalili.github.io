@@ -493,14 +493,20 @@ html[lang='en'] .art-hero h1 {
   }
 }
 .art-hero .ghost {
+  /* Her name over the bottom of the photo, like a stamp. */
   position: absolute;
-  inset-inline-start: -20px;
-  bottom: -60px;
+  inset-inline: -28px;
+  bottom: -0.35em;
+  z-index: 3;
   font-family: var(--f-en-display);
-  font-size: clamp(140px, 20vw, 280px);
-  line-height: 1;
-  color: rgb(255 255 255 / 0.08);
+  font-size: clamp(64px, 8vw, 112px);
+  line-height: 0.88;
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
   direction: ltr;
+  text-align: left;
   pointer-events: none;
 }
 
