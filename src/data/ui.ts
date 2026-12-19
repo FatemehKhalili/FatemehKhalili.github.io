@@ -82,6 +82,9 @@ export const artPage = {
     toolsList: 'Photoshop، Illustrator، Premiere Pro، Figma',
     contactTitle: 'پوستر بعدی را با هم بسازیم',
     contactNav: 'سفارش',
+    painting: 'نقاشی',
+    paintingSub: 'کارهای دستی',
+    others: 'همکاری‌های دیگر',
   },
   en: {
     title: 'Art & Design | Fatemeh Khalili',
@@ -95,5 +98,8 @@ export const artPage = {
     toolsList: 'Photoshop, Illustrator, Premiere Pro, Figma',
     contactTitle: 'Let’s make the next poster together',
     contactNav: 'Commission',
+    painting: 'Painting',
+    paintingSub: 'Hand-painted work',
+    others: 'Other collaborations',
   },
 } satisfies Record<Lang, Record<string, string>>;

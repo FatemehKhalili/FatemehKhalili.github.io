@@ -45,3 +45,6 @@ export const featured = (() => {
   }
   return undefined;
 })();
+
+// Paintings: any folder named Painting, Paintings or نقاشی inside /Portfolio.
+export const paintingImages = all.filter((i) => /^(paintings?|نقاشی)$/i.test(i.folder.normalize('NFC')));

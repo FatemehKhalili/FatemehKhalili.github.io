@@ -6,7 +6,7 @@ import Arrow from '../../components/Arrow.astro';
 import { langs, url, site, telegramUrl, yearNow, digits, type Lang } from '../../data/site';
 import { ui, artPage } from '../../data/ui';
 import { artCases } from '../../data/art';
-import { imagesFor, captionFor, featured } from '../../data/artImages';
+import { imagesFor, captionFor, featured, paintingImages } from '../../data/artImages';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -29,8 +29,18 @@ const cases = await Promise.all(
         full: (await getImage({ src: img.src, width: Math.min(img.src.width, 1800), format: 'webp' })).src,
       })),
     );
-    return { c, i, imgs };
+    return { c, imgs };
   }),
+);
+// Cases with pictures get a full spread; the rest are listed compactly.
+const shown = cases.filter((x) => x.imgs.length).map((x, i) => ({ ...x, i }));
+const others = cases.filter((x) => !x.imgs.length).map((x) => x.c);
+const paintings = await Promise.all(
+  paintingImages.map(async (img) => ({
+    img,
+    caption: img.stem.replace(/^\d+[\s._-]*/, '').replace(/[_-]+/g, ' '),
+    full: (await getImage({ src: img.src, width: Math.min(img.src.width, 2000), format: 'webp' })).src,
+  })),
 );
 ---
 <Base lang={lang} page="art/" theme="art" title={p.title} description={p.description} ogImage={og?.src}>
@@ -38,6 +48,7 @@ const cases = await Promise.all(
     <a class="logo" href={url(lang)}>{t.name}</a>
     <nav aria-label={t.sectionsNav}>
       <a href="#works">{p.works}</a>
+      {paintings.length > 0 && <a href="#painting">{p.painting}</a>}
       <a class="dim" href={url(lang, 'academic/')}>{t.academic}</a>
       <a href="#contact">{p.contactNav}</a>
       <LangSwitch lang={lang} page="art/" />
@@ -67,7 +78,7 @@ const cases = await Promise.all(
     </section>
 
     <div id="works">
-      {cases.map(({ c, i, imgs }) => (
+      {shown.map(({ c, i, imgs }) => (
         <section class={`case tone-${c.tone}`} id={c.id} aria-labelledby={`h-${c.id}`}>
           <div class="case-head">
             <h2 id={`h-${c.id}`}>
@@ -89,7 +100,7 @@ const cases = await Promise.all(
               <p>{c.text[lang]}</p>
               <p class="org">{c.org[lang]}</p>
             </div>
-            {imgs.length ? (
+            {imgs.length > 0 && (
               <div class={`case-gallery${imgs.length === 1 ? ' solo' : ''}${c.layout === 'phones' ? ' phones' : ''}`}>
                 {imgs.map(({ img, alt, caption, full }) => (
                   <figure class="art-fig">
@@ -100,13 +111,45 @@ const cases = await Promise.all(
                   </figure>
                 ))}
               </div>
-            ) : (
-              <p class="soon">{t.soon}</p>
             )}
           </div>
         </section>
       ))}
     </div>
+
+    {paintings.length > 0 && (
+      <section class="painting" id="painting" aria-labelledby="h-painting">
+        <div class="case-head">
+          <h2 id="h-painting">{p.painting}</h2>
+          <div class="case-meta"><span>{p.paintingSub}</span></div>
+        </div>
+        <div class="painting-wall">
+          {paintings.map(({ img, caption, full }) => (
+            <figure class="art-fig">
+              <button type="button" data-full={full} data-caption={caption} aria-label={`${caption}: ${fa ? 'نمایش بزرگ' : 'view larger'}`}>
+                <Image src={img.src} alt={`${caption}${fa ? '، نقاشی' : ', painting'}`} widths={[400, 800, 1200]} sizes="(max-width: 860px) 92vw, 33vw" />
+              </button>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {others.length > 0 && (
+      <section class="others" aria-labelledby="h-others">
+        <h2 id="h-others">{p.others}</h2>
+        <ul>
+          {others.map((c) => (
+            <li>
+              <b>{c.title[lang]}</b>
+              <span>{c.role[lang]}{c.dates && (fa ? '، ' : ', ') + c.dates[lang]}</span>
+              <span class="org">{c.org[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <p class="tools"><b>{p.tools}</b> <span class="ltr">{p.toolsList}</span></p>
 
