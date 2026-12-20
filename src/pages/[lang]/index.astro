@@ -7,6 +7,7 @@ import { langs, url, site, telegramUrl, yearNow, type Lang } from '../../data/si
 import { ui, home } from '../../data/ui';
 import { imagesFor, paintingImages } from '../../data/artImages';
 import { artCases } from '../../data/art';
+import acadPhoto from '../../../Profile/IMG_20261220_011426_269.jpg';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -47,6 +48,7 @@ const secondPainting = paintingImages[1];
     </a>
 
     <a class="door door-acad" href={url(lang, 'academic/')}>
+      <Image class="mini-face" src={acadPhoto} alt="" width={240} aria-hidden="true" loading="eager" />
       <div class="mini-cv" aria-hidden="true">
         <div class="rule"></div>
         <div><span>2026</span><span>AI in orthopaedic planning</span></div>
