@@ -498,16 +498,23 @@ html[lang='en'] .art-hero h1 {
 }
 .art-hero .ghost {
   position: absolute;
-  inset-inline-start: -14px;
+  inset-inline-start: 8px;
   bottom: 12px;
   z-index: 3;
   font-family: var(--f-en-display);
   font-size: clamp(110px, 16vw, 220px);
   line-height: 0.85;
-  color: rgb(255 255 255 / 0.26);
+  color: #fff;
+  text-shadow: 6px 6px 0 var(--yellow);
   direction: ltr;
   text-align: left;
   pointer-events: none;
+}
+/* English puts the photo on the right, so the name follows it there. */
+html[lang='en'] .art-hero .ghost {
+  left: auto;
+  right: 16px;
+  text-align: right;
 }
 
 .case {
