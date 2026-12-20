@@ -349,8 +349,8 @@ html[lang='en'] .door-art .big {
 .door-acad .big {
   font-family: var(--f-fa-serif);
   font-weight: 700;
-  font-size: clamp(48px, 6vw, 72px);
-  line-height: 1.05;
+  font-size: clamp(72px, 9vw, 112px);
+  line-height: 1;
 }
 html[lang='en'] .door-acad .big {
   font-family: var(--f-en-tight);
