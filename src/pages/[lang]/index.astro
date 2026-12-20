@@ -35,18 +35,6 @@ const secondPainting = paintingImages[1];
   </div>
 
   <main id="main" class="split">
-    <a class="door door-art" href={url(lang, 'art/')}>
-      <div class="mini-stack" aria-hidden="true">
-        {leadPainting && <Image class="s1" src={leadPainting.src} alt="" width={300} loading="eager" />}
-        {leadPoster && <Image class="s2" src={leadPoster.src} alt="" width={300} loading="eager" />}
-        {secondPainting && <Image class="s3" src={secondPainting.src} alt="" width={300} loading="eager" />}
-      </div>
-      <span class="ghost" aria-hidden="true">DESIGN</span>
-      <span class="big">{t.art}</span>
-      <span class="line">{h.artLine}</span>
-      <span class="cta">{h.artCta} <Arrow /></span>
-    </a>
-
     <a class="door door-acad" href={url(lang, 'academic/')}>
       <div class="mini-row" aria-hidden="true">
         <Image class="mini-face" src={acadPhoto} alt="" width={240} loading="eager" />
@@ -61,6 +49,18 @@ const secondPainting = paintingImages[1];
       <span class="line">{h.acadLine}</span>
       <span class="cta">{h.acadCta} <Arrow /></span>
       <svg class="eeg" aria-hidden="true" viewBox="0 0 1400 120" preserveAspectRatio="none"><path d="M0 80 L180 80 L210 78 L230 40 L250 110 L270 66 L300 80 L520 80 L545 74 L565 14 L590 116 L612 58 L640 80 L860 80 L880 76 L900 46 L920 104 L940 70 L960 80 L1180 80 L1205 72 L1225 20 L1250 114 L1272 62 L1300 80 L1400 80" fill="none" stroke="#1d2bd8" stroke-width="2"/></svg>
+    </a>
+
+    <a class="door door-art" href={url(lang, 'art/')}>
+      <div class="mini-stack" aria-hidden="true">
+        {leadPainting && <Image class="s1" src={leadPainting.src} alt="" width={300} loading="eager" />}
+        {leadPoster && <Image class="s2" src={leadPoster.src} alt="" width={300} loading="eager" />}
+        {secondPainting && <Image class="s3" src={secondPainting.src} alt="" width={300} loading="eager" />}
+      </div>
+      <span class="ghost" aria-hidden="true">DESIGN</span>
+      <span class="big">{t.art}</span>
+      <span class="line">{h.artLine}</span>
+      <span class="cta">{h.artCta} <Arrow /></span>
     </a>
   </main>
 
