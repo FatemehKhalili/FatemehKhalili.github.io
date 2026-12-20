@@ -459,12 +459,12 @@ html[lang='en'] .art-header .logo {
 .art-hero h1 {
   font-family: var(--f-fa-display);
   font-weight: 400;
-  font-size: clamp(120px, 17vw, 220px);
-  line-height: 0.9;
+  font-size: clamp(64px, 9.5vw, 136px);
+  line-height: 1.05;
 }
 html[lang='en'] .art-hero h1 {
   font-family: var(--f-en-display);
-  font-size: clamp(96px, 14vw, 200px);
+  font-size: clamp(72px, 10vw, 150px);
   letter-spacing: 0.01em;
 }
 .art-hero .copy p {
