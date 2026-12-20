@@ -46,26 +46,26 @@ export const ui = {
 
 export const home = {
   fa: {
-    title: 'فاطمه خلیلی | هنر و طراحی، پژوهش و مهندسی',
+    title: 'فاطمه خلیلی | پورتفولیو هنری و رزومه',
     description:
-      'فاطمه خلیلی، مهندس کامپیوتر با تمرکز روی هوش مصنوعی در سلامت و طراح گرافیک. نمونه‌کارهای طراحی، پژوهش‌ها و رزومه.',
+      'فاطمه خلیلی، مهندس کامپیوتر با تمرکز روی هوش مصنوعی در سلامت، طراح گرافیک و نقاش. پورتفولیو هنری، پژوهش‌ها و رزومه.',
     intro:
-      'مهندس کامپیوتر با تمرکز روی هوش مصنوعی در سلامت، و طراح گرافیکی که شش سال برای رویدادها و آموزش تصویر ساخته است.',
-    artLine: 'پوستر، هویت رویداد و تصویر برای آموزش؛ شش سال کار برای انجمن‌ها و رویدادهای علمی.',
-    artCta: 'دیدن پرونده‌ی آثار',
-    acadLine: 'پژوهش، رزومه، تدریس و پروژه‌ها؛ مرتب و خلاصه.',
-    acadCta: 'دیدن رزومه و پژوهش‌ها',
+      'مهندس کامپیوتر با تمرکز روی هوش مصنوعی در سلامت، و طراح گرافیک و نقاشی که شش سال برای رویدادها و آموزش تصویر ساخته است.',
+    artLine: 'پوستر، هویت رویداد و تصویر برای آموزش، به‌علاوه‌ی نقاشی با مداد، مداد رنگی، آبرنگ، اکریلیک و دیجیتال.',
+    artCta: 'دیدن پورتفولیو',
+    acadLine: 'پژوهش، تحصیلات، تدریس و پروژه‌ها؛ مرتب و خلاصه.',
+    acadCta: 'دیدن رزومه',
   },
   en: {
-    title: 'Fatemeh Khalili | Art & design, research and engineering',
+    title: 'Fatemeh Khalili | Portfolio and resume',
     description:
-      'Fatemeh Khalili, a computer engineer focused on AI in healthcare and a graphic designer. Design work, research and CV.',
+      'Fatemeh Khalili, a computer engineer focused on AI in healthcare, a graphic designer and a painter. Portfolio, research and resume.',
     intro:
-      'A computer engineer focused on AI in healthcare, and a graphic designer who has spent six years making pictures for events and teaching.',
-    artLine: 'Posters, event identities and pictures for teaching: six years of work for student clubs and science events.',
-    artCta: 'See the case files',
-    acadLine: 'Research, CV, teaching and projects, in one clear place.',
-    acadCta: 'See CV and research',
+      'A computer engineer focused on AI in healthcare, and a graphic designer and painter who has spent six years making pictures for events and teaching.',
+    artLine: 'Posters, event identities and pictures for teaching, plus paintings in pencil, coloured pencil, watercolour, acrylic and digital.',
+    artCta: 'See the portfolio',
+    acadLine: 'Research, education, teaching and projects, in one clear place.',
+    acadCta: 'See the resume',
   },
 } satisfies Record<Lang, Record<string, string>>;
 

@@ -280,23 +280,66 @@ html[lang='en'] .door-art .big {
   pointer-events: none;
   direction: ltr;
 }
-.door-art .mini-poster {
+.door-art .mini-stack {
   position: absolute;
   top: var(--s6);
   inset-inline-end: var(--gutter);
-  width: clamp(110px, 14vw, 170px);
-  transform: rotate(4deg);
-  border: 8px solid var(--paper);
-  box-shadow: 10px 10px 0 var(--ink);
-  transition: transform 400ms ease;
+  width: clamp(160px, 18vw, 230px);
+  height: clamp(150px, 16vw, 200px);
 }
-.door-art:hover .mini-poster {
-  transform: rotate(0deg);
+@media (max-width: 560px) {
+  .door-art .mini-stack {
+    top: var(--s3);
+    width: 150px;
+    height: 130px;
+  }
+  .door-art {
+    padding-top: 190px;
+  }
 }
-.door-art .mini-poster img {
+.door-art .mini-stack img {
+  position: absolute;
+  width: 56%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  width: 100%;
+  border: 6px solid var(--paper);
+  box-shadow: 8px 8px 0 var(--ink);
+  transition: transform 400ms ease;
+}
+.door-art .mini-stack .s1 {
+  inset-inline-start: 0;
+  top: 18%;
+  transform: rotate(-8deg);
+}
+.door-art .mini-stack .s2 {
+  inset-inline-end: 0;
+  top: 12%;
+  transform: rotate(7deg);
+}
+.door-art .mini-stack .s3 {
+  inset-inline-start: 22%;
+  top: 0;
+  z-index: 1;
+  object-position: 50% 30%;
+  transform: rotate(-1deg);
+}
+.door-art:hover .mini-stack .s1 {
+  transform: rotate(-12deg) translateX(-6px);
+}
+.door-art:hover .mini-stack .s2 {
+  transform: rotate(11deg) translateX(6px);
+}
+
+.door-acad .mini-face {
+  position: absolute;
+  top: var(--s6);
+  inset-inline-end: var(--gutter);
+  width: clamp(88px, 9vw, 120px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
 }
 
 .door-acad {

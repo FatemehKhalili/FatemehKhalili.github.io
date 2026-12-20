@@ -5,7 +5,10 @@ import LangSwitch from '../../components/LangSwitch.astro';
 import Arrow from '../../components/Arrow.astro';
 import { langs, url, site, telegramUrl, yearNow, type Lang } from '../../data/site';
 import { ui, home } from '../../data/ui';
-import { featured } from '../../data/artImages';
+import { imagesFor, paintingImages } from '../../data/artImages';
+import { artCases } from '../../data/art';
+import artPhoto from '../../../Profile/IMG_20261220_011106_337.jpg';
+import acadPhoto from '../../../Profile/IMG_20261220_011426_269.jpg';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -14,6 +17,10 @@ const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const h = home[lang];
 const fa = lang === 'fa';
+// The art door previews the page: her photo, the lead poster and the lead painting.
+const postersCase = artCases.find((c) => c.id === 'posters');
+const leadPoster = postersCase ? imagesFor(postersCase)[0] : undefined;
+const leadPainting = paintingImages[0];
 ---
 <Base lang={lang} page="" theme="home" title={h.title} description={h.description}>
   <div class="home-top">
@@ -29,18 +36,19 @@ const fa = lang === 'fa';
 
   <main id="main" class="split">
     <a class="door door-art" href={url(lang, 'art/')}>
-      {featured && (
-        <div class="mini-poster" aria-hidden="true">
-          <Image src={featured.img.src} alt="" width={340} loading="eager" />
-        </div>
-      )}
-      <span class="ghost" aria-hidden="true">DESIGN</span>
+      <div class="mini-stack" aria-hidden="true">
+        {leadPainting && <Image class="s1" src={leadPainting.src} alt="" width={300} loading="eager" />}
+        {leadPoster && <Image class="s2" src={leadPoster.src} alt="" width={300} loading="eager" />}
+        <Image class="s3" src={artPhoto} alt="" width={300} loading="eager" />
+      </div>
+      <span class="ghost" aria-hidden="true">ART</span>
       <span class="big">{t.art}</span>
       <span class="line">{h.artLine}</span>
       <span class="cta">{h.artCta} <Arrow /></span>
     </a>
 
     <a class="door door-acad" href={url(lang, 'academic/')}>
+      <Image class="mini-face" src={acadPhoto} alt="" width={240} aria-hidden="true" loading="eager" />
       <div class="mini-cv" aria-hidden="true">
         <div class="rule"></div>
         <div><span>2026</span><span>AI in orthopaedic planning</span></div>
