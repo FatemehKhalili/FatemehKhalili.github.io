@@ -1263,7 +1263,7 @@ html[lang='en'] .ac-header .logo {
 .ac-hero h1 {
   font-family: var(--f-fa-serif);
   font-weight: 700;
-  font-size: clamp(38px, 5.2vw, 64px);
+  font-size: clamp(41px, 5.6vw, 70px);
   line-height: 1.15;
 }
 html[lang='en'] .ac-hero h1 {
