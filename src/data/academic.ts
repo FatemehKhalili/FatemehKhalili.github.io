@@ -34,7 +34,7 @@ const fa: Academic = {
   description:
     'رزومه و پژوهش‌های فاطمه خلیلی: هوش مصنوعی در سلامت، پردازش سیگنال‌های زیستی و تحلیل تصاویر پزشکی.',
   nav: { research: 'پژوهش', experience: 'تجربه', projects: 'پروژه‌ها', education: 'تحصیلات' },
-  heroTitle: 'هوش مصنوعی را به خدمت سلامت می‌آورم.',
+  heroTitle: 'از داده تا درمان؛ هوش مصنوعی برای مسئله‌هایی که واقعاً مهم‌اند.',
   heroText:
     'فاطمه خلیلی هستم، مهندس کامپیوتر و علاقه‌مند به هوش مصنوعی و کاربردهای آن، به‌خصوص در حوزه‌ی سلامت.',
   cv: 'دانلود رزومه (PDF)',
@@ -152,7 +152,7 @@ const en: Academic = {
   description:
     'CV and research of Fatemeh Khalili: AI in healthcare, biomedical signal processing and medical image analysis.',
   nav: { research: 'Research', experience: 'Experience', projects: 'Projects', education: 'Education' },
-  heroTitle: 'Bringing AI to the service of health.',
+  heroTitle: 'From data to care: AI for the problems that really matter.',
   heroText:
     'I’m Fatemeh Khalili, a computer engineer interested in artificial intelligence and its applications, especially in healthcare.',
   cv: 'Download CV (PDF)',
