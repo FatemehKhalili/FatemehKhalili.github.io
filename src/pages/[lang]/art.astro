@@ -76,6 +76,7 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
           loading="eager"
           fetchpriority="high"
         />
+        <span class="ghost-clip" aria-hidden="true"><span class="ghost-line">FATEMEH<br />KHALILI</span></span>
       </div>
       <span class="ghost" aria-hidden="true">FATEMEH<br />KHALILI</span>
     </section>
@@ -219,6 +220,32 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
       dlg.showModal();
     }),
   );
+
+  // Hero name: where the faint name passes behind the photo, draw it again
+  // over the photo as a white outline, lined up with the letters behind.
+  const ghost = document.querySelector<HTMLElement>('.art-hero .ghost');
+  const feat = document.querySelector<HTMLElement>('.art-hero .feature');
+  const line = document.querySelector<HTMLElement>('.art-hero .ghost-line');
+  function alignName() {
+    if (!ghost || !feat || !line) return;
+    const fs = getComputedStyle(feat);
+    const bl = parseFloat(fs.borderLeftWidth), bt = parseFloat(fs.borderTopWidth);
+    const left = ghost.offsetLeft - feat.offsetLeft - bl;
+    const top = ghost.offsetTop - feat.offsetTop - bt;
+    const gs = getComputedStyle(ghost);
+    Object.assign(line.style, {
+      left: `${left}px`,
+      top: `${top}px`,
+      width: `${ghost.offsetWidth}px`,
+      fontSize: gs.fontSize,
+      textAlign: gs.textAlign,
+      transformOrigin: `${feat.offsetWidth / 2 - bl - left}px ${feat.offsetHeight / 2 - bt - top}px`,
+    });
+  }
+  alignName();
+  document.fonts?.ready.then(alignName);
+  addEventListener('resize', alignName);
+  addEventListener('load', alignName);
 
   // Painting wall: "show all" and medium filters.
   const wall = document.querySelector<HTMLElement>('.painting-wall');

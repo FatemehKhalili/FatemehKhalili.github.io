@@ -500,15 +500,31 @@ html[lang='en'] .art-hero h1 {
   position: absolute;
   inset-inline-start: 8px;
   bottom: 12px;
-  z-index: 3;
+  z-index: 0;
   font-family: var(--f-en-display);
   font-size: clamp(110px, 16vw, 220px);
   line-height: 0.85;
-  color: var(--yellow);
-  text-shadow: 6px 6px 0 var(--ink);
+  color: rgb(255 255 255 / 0.18);
   direction: ltr;
   text-align: left;
   pointer-events: none;
+}
+/* The part of the name over the photo: a bold white outline, clipped to the photo. */
+.art-hero .ghost-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.art-hero .ghost-line {
+  position: absolute;
+  font-family: var(--f-en-display);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 3px #fff;
+  direction: ltr;
+  white-space: nowrap;
+  transform: rotate(-3deg);
 }
 /* English puts the photo on the right, so the name follows it there. */
 html[lang='en'] .art-hero .ghost {
