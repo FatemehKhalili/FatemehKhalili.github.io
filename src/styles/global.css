@@ -504,8 +504,8 @@ html[lang='en'] .art-hero h1 {
   font-family: var(--f-en-display);
   font-size: clamp(110px, 16vw, 220px);
   line-height: 0.85;
-  color: #fff;
-  text-shadow: 6px 6px 0 var(--yellow);
+  color: var(--yellow);
+  text-shadow: 6px 6px 0 var(--ink);
   direction: ltr;
   text-align: left;
   pointer-events: none;
