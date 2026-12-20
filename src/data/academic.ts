@@ -123,7 +123,7 @@ const fa: Academic = {
   trainingTitle: 'دوره‌ها',
   training: [
     { when: 'در حال گذراندن', title: 'Machine Learning Specialization', org: 'Andrew Ng، Coursera' },
-    { when: 'مهر تا آذر ۱۴۰۲', title: 'شرکت در برنامه‌ی منتورشیپ ConnecMent', org: 'آموزش مهندسی فرانت‌اند، JavaScript و TypeScript، کار تیمی و رهبری' },
+    { when: 'مهر تا آذر ۱۴۰۲', title: 'شرکت در برنامه‌ی ConnecMent', org: 'یادگیری مهندسی فرانت‌اند، JavaScript و TypeScript، کار تیمی و رهبری زیر نظر منتورها' },
   ],
   leadershipTitle: 'فعالیت‌های داوطلبانه‌ی دانشجویی',
   leadership: [
@@ -233,7 +233,7 @@ const en: Academic = {
   trainingTitle: 'Training',
   training: [
     { when: 'In progress', title: 'Machine Learning Specialization', org: 'Andrew Ng, Coursera' },
-    { when: 'Oct to Dec 2023', title: 'Mentee, ConnecMent mentorship programme', org: 'Front-end engineering, JavaScript and TypeScript, teamwork and leadership' },
+    { when: 'Oct to Dec 2023', title: 'Participant, ConnecMent programme', org: 'Learned front-end engineering, JavaScript and TypeScript, teamwork and leadership under mentors’ guidance' },
   ],
   leadershipTitle: 'Student volunteering',
   leadership: [
