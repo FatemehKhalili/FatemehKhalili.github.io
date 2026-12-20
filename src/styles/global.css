@@ -338,9 +338,13 @@ html[lang='en'] .door-art .big {
   gap: var(--s2);
   direction: ltr;
 }
-.door-acad .mini-row .mini-cv {
+[dir] .door-acad .mini-row .mini-cv {
   margin: 0;
-  flex: 1 1 auto;
+  flex: 0 1 340px;
+}
+/* Persian reads from the right: keep the pair against the right edge. */
+[dir='rtl'] .door-acad .mini-row {
+  justify-content: flex-end;
 }
 .door-acad .mini-face {
   flex: none;
