@@ -36,7 +36,7 @@ const fa: Academic = {
   nav: { research: 'پژوهش', experience: 'تجربه', projects: 'پروژه‌ها', education: 'تحصیلات' },
   heroTitle: 'به ماشین‌ها یاد می‌دهم سیگنال‌های بدن را بخوانند.',
   heroText:
-    'فاطمه‌ام، مهندس کامپیوتر. روی هوش مصنوعی در سلامت کار می‌کنم: پردازش سیگنال‌های زیستی و تحلیل تصاویر پزشکی.',
+    'فاطمه خلیلی هستم، مهندس کامپیوتر و علاقه‌مند به هوش مصنوعی و کاربردهای آن، به‌خصوص در حوزه‌ی سلامت.',
   cv: 'دانلود رزومه (PDF)',
   nowLabel: 'این روزها',
   now: 'مقاله‌ی مروری: هوش مصنوعی در برنامه‌ریزی پیش از جراحی ارتوپدی',
@@ -52,7 +52,7 @@ const fa: Academic = {
       tag: 'مقاله‌ی مروری، از مهر ۱۴۰۵',
       when: '۱۴۰۵',
       title: 'هوش مصنوعی در برنامه‌ریزی پیش از جراحی ارتوپدی',
-      text: 'با دکتر مهدی گورانی در COTAR. بیش از ۴۵ مطالعه را در حوزه‌ی جراحی ارتوپدی مرور و جمع‌بندی کرده‌ام.',
+      text: 'با دکتر مهدی گوروانی در COTAR. بیش از ۴۵ مطالعه را در حوزه‌ی جراحی ارتوپدی مرور و جمع‌بندی کرده‌ام.',
       cite: 'Khalili F, Gouravani M. Applications of Artificial Intelligence in Preoperative Planning for Orthopaedic Surgery: A Narrative Review. Manuscript in preparation.',
     },
     {
@@ -69,7 +69,7 @@ const fa: Academic = {
     {
       when: 'از آذر ۱۴۰۵',
       title: 'توسعه‌دهنده‌ی آزاد، پایش کانال‌های تلگرام',
-      text: 'ساخت زنجیره‌ای برای جمع‌آوری و فیلتر پست‌ها با دقت ۸۴٫۵٪ در فیلتر؛ دقت دسته‌بندی از ۵۳٪ به ۷۷٪ رسید.',
+      text: 'سامانه‌ای که پست‌های کانال‌های تلگرام را جمع‌آوری می‌کند و به‌صورت خودکار فیلتر و دسته‌بندی می‌کند.',
     },
     {
       when: '۱۴۰۱ تا ۱۴۰۴',
@@ -90,7 +90,7 @@ const fa: Academic = {
       big: 'سوم',
       accent: true,
       title: 'PragmaBand، هکاتون میان‌رشته‌ای MEDIS، ۱۴۰۴',
-      text: 'ابزار پوشیدنی با اینترنت اشیا و هوش مصنوعی برای پایش مهارت‌های ارتباط کاربردی در کودکان مبتلا به اوتیسم؛ رتبه‌ی سوم در شاخه‌ی سلامت دیجیتال و هوش مصنوعی.',
+      text: 'طراحی ابزار پوشیدنی با اینترنت اشیا و هوش مصنوعی برای پایش مهارت‌های ارتباط کاربردی در کودکان مبتلا به اوتیسم؛ رتبه‌ی سوم در شاخه‌ی سلامت دیجیتال و هوش مصنوعی.',
     },
     {
       big: 'سوم',
@@ -102,7 +102,7 @@ const fa: Academic = {
       big: '۱۴۰۵',
       accent: false,
       title: 'پلتفرم ساختار',
-      text: 'مدیریت ساختار سازمانی، جایگاه‌ها، شایستگی‌ها و دسترسی مبتنی بر نقش.',
+      text: 'سایت مدیریت ساختار سازمانی و تهیه‌ی خودکار دفترچه‌ی شغلی.',
     },
     {
       big: '۷٫۵',
@@ -123,15 +123,19 @@ const fa: Academic = {
   trainingTitle: 'دوره‌ها',
   training: [
     { when: 'در حال گذراندن', title: 'Machine Learning Specialization', org: 'Andrew Ng، Coursera' },
-    { when: 'مهر تا آذر ۱۴۰۲', title: 'منتورشیپ مهندسی فرانت‌اند', org: 'ConnecMent' },
+    { when: 'مهر تا آذر ۱۴۰۲', title: 'شرکت در برنامه‌ی منتورشیپ ConnecMent', org: 'آموزش مهندسی فرانت‌اند، JavaScript و TypeScript، کار تیمی و رهبری' },
   ],
-  leadershipTitle: 'فعالیت‌های دانشجویی',
+  leadershipTitle: 'فعالیت‌های داوطلبانه‌ی دانشجویی',
   leadership: [
-    { when: '۱۴۰۳', title: 'عضو اصلی', org: 'شاخه‌ی دانشجویی ACM، دانشگاه صنعتی اصفهان' },
-    { when: '۱۴۰۱ تا ۱۴۰۲', title: 'مسئول مستندسازی', org: 'انجمن علمی مهندسی کامپیوتر (CESSA)، دانشگاه صنعتی اصفهان' },
+    { when: 'اسفند ۱۴۰۲ تا اردیبهشت ۱۴۰۴', title: 'سرپرست تیم گرافیک', org: 'باشگاه APACHEE، انجمن علمی امنیت کامپیوتر دانشگاه صنعتی اصفهان؛ محتوای بصری و معماهای فنی کارگاه‌ها و دو رویداد CTF x EscapeRoom' },
+    { when: 'دی ۱۴۰۲ تا آذر ۱۴۰۳', title: 'عضو اصلی', org: 'شاخه‌ی دانشجویی ACM دانشگاه صنعتی اصفهان؛ برگزاری کارگاه‌های فنی و مسابقه‌های برنامه‌نویسی' },
+    { when: 'دی ۱۴۰۱ تا دی ۱۴۰۲', title: 'مسئول مستندسازی', org: 'انجمن علمی مهندسی کامپیوتر (CESSA) دانشگاه صنعتی اصفهان؛ مستندسازی و برگزاری رویدادهای علمی' },
+    { when: 'فروردین تا آبان ۱۴۰۲', title: 'طراح گرافیک', org: 'مسابقه‌ی هوش مصنوعی AICup' },
+    { when: 'تیر ۱۴۰۰ تا شهریور ۱۴۰۲', title: 'منتور و طراح گرافیک', org: 'رستا، انجمن ترویج علم دانشگاه صنعتی شریف؛ محتوای بصری آموزشی و منتورینگ در کارگاه‌های علوم کامپیوتر' },
+    { when: 'شهریور ۱۳۹۹ تا مرداد ۱۴۰۲', title: 'طراح گرافیک', org: 'کارسوق مهرگان' },
   ],
   skillsTitle: 'مهارت‌ها',
-  skills: ['Python', 'MATLAB', 'C / C++', 'شبکه‌های کامپیوتری', 'VMware vCenter', 'HTML، CSS، JavaScript', 'Git', 'LaTeX', 'Figma', 'Photoshop، Illustrator', 'انگلیسی، آیلتس ۷٫۵'],
+  skills: ['Python', 'C', 'C++', 'MATLAB', 'برنامه‌نویسی شیءگرا (OOP)', 'پردازش سیگنال‌های زیستی (EEG)', 'شبکه‌های کامپیوتری', 'مجازی‌سازی', 'VMware ESXi', 'VMware vCenter', 'Active Directory', 'HTML', 'CSS', 'JavaScript', 'Git', 'LaTeX', 'Photoshop', 'Illustrator', 'Premiere Pro', 'Figma', 'فارسی (زبان مادری)', 'انگلیسی C1، آیلتس آکادمیک ۷٫۵'],
   contactTitle: 'برای پژوهش در هوش مصنوعی و سلامت در تماس باشیم.',
 };
 
@@ -142,7 +146,7 @@ const en: Academic = {
   nav: { research: 'Research', experience: 'Experience', projects: 'Projects', education: 'Education' },
   heroTitle: 'Teaching machines to read the body’s signals.',
   heroText:
-    'I’m Fatemeh, a computer engineer working on AI in healthcare: biomedical signal processing and medical image analysis.',
+    'I’m Fatemeh Khalili, a computer engineer interested in artificial intelligence and its applications, especially in healthcare.',
   cv: 'Download CV (PDF)',
   nowLabel: 'Now',
   now: 'Narrative review: AI in orthopaedic preoperative planning',
@@ -175,7 +179,7 @@ const en: Academic = {
     {
       when: 'Dec 2026 to now',
       title: 'Freelance developer, Telegram channel monitoring',
-      text: 'Built a pipeline that collects and filters posts, with 84.5% filtering accuracy; raised classification accuracy from 53% to 77%.',
+      text: 'A system that collects posts from Telegram channels and automatically filters and classifies them.',
     },
     {
       when: '2022 to 2026',
@@ -196,7 +200,7 @@ const en: Academic = {
       big: '3rd',
       accent: true,
       title: 'PragmaBand, MEDIS Interdisciplinary Hackathon, 2025',
-      text: 'An IoT and AI wearable for monitoring pragmatic communication skills in children with autism. Third place in the Digital Health & AI track.',
+      text: 'Designed an IoT and AI wearable for monitoring pragmatic communication skills in children with autism; third place in the Digital Health & AI track.',
     },
     {
       big: '3rd',
@@ -208,7 +212,7 @@ const en: Academic = {
       big: '2026',
       accent: false,
       title: 'Sakhtar platform',
-      text: 'Managing organisational structure, positions, competencies and role-based access.',
+      text: 'A website for managing organisational structure that generates job description handbooks automatically.',
     },
     {
       big: '7.5',
@@ -229,15 +233,19 @@ const en: Academic = {
   trainingTitle: 'Training',
   training: [
     { when: 'In progress', title: 'Machine Learning Specialization', org: 'Andrew Ng, Coursera' },
-    { when: 'Oct to Dec 2023', title: 'Front-end engineering mentorship', org: 'ConnecMent' },
+    { when: 'Oct to Dec 2023', title: 'Mentee, ConnecMent mentorship programme', org: 'Front-end engineering, JavaScript and TypeScript, teamwork and leadership' },
   ],
-  leadershipTitle: 'Student leadership',
+  leadershipTitle: 'Student volunteering',
   leadership: [
-    { when: '2024', title: 'Core member', org: 'ACM Student Chapter, Isfahan University of Technology' },
-    { when: '2023 to 2024', title: 'Head of Documentation', org: 'CESSA, Isfahan University of Technology' },
+    { when: 'Mar 2024 to May 2025', title: 'Head of the graphic design team', org: 'APACHEE Club, the computer security student association of Isfahan University of Technology; visuals and technical puzzles for workshops and two CTF x EscapeRoom events' },
+    { when: 'Jan to Dec 2024', title: 'Core member', org: 'ACM Student Chapter, Isfahan University of Technology; organised technical workshops and programming contests' },
+    { when: 'Jan 2023 to Jan 2024', title: 'Head of Documentation', org: 'CESSA, Isfahan University of Technology; documentation and running science events' },
+    { when: 'Apr to Nov 2023', title: 'Graphic designer', org: 'AICup artificial intelligence competition' },
+    { when: 'Jul 2021 to Sep 2023', title: 'Mentor and graphic designer', org: 'Rasta, the science outreach association of Sharif University of Technology; educational visuals and mentoring in computer science workshops' },
+    { when: 'Sep 2020 to Aug 2023', title: 'Graphic designer', org: 'Karsoogh Mehregan' },
   ],
   skillsTitle: 'Skills',
-  skills: ['Python', 'MATLAB', 'C / C++', 'Computer networks', 'VMware vCenter', 'HTML, CSS, JavaScript', 'Git', 'LaTeX', 'Figma', 'Photoshop, Illustrator', 'English, IELTS 7.5'],
+  skills: ['Python', 'C', 'C++', 'MATLAB', 'Object-oriented programming (OOP)', 'Biomedical signal processing (EEG)', 'Computer networking', 'Virtualisation', 'VMware ESXi', 'VMware vCenter', 'Active Directory', 'HTML', 'CSS', 'JavaScript', 'Git', 'LaTeX', 'Photoshop', 'Illustrator', 'Premiere Pro', 'Figma', 'Persian (native)', 'English C1, IELTS Academic 7.5'],
   contactTitle: 'Get in touch about research in AI for health.',
 };
 

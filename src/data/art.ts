@@ -36,8 +36,8 @@ export const artCases: ArtCase[] = [
       en: 'A maze, a green terminal glow and one puzzle to crack:',
     },
     text: {
-      fa: 'تیم گرافیک باشگاه را رهبری کردم و برای کارگاه‌ها و دو رویداد ترکیبی CTF و اتاق فرار، تصویر و معما ساختم. نسخه‌ی دوم با نام Escapachee را از پوستر تا کارت شناسایی برگزارکنندگان طراحی کردم.',
-      en: 'I led the club’s graphic design team and made the visuals and puzzles for its workshops and two hybrid CTF and escape-room events. For the second edition, Escapachee, I designed everything from the poster to the organisers’ ID cards.',
+      fa: 'در دو رویداد CTF محور Escapachee تیم‌لید گرافیک بودم و هویت بصری و لوگوی رویداد را طراحی کردم.',
+      en: 'I was the graphic design team lead for Escapachee, two CTF-based events, and designed the event’s visual identity and logo.',
     },
     tone: 'terminal',
     captions: {
@@ -56,8 +56,8 @@ export const artCases: ArtCase[] = [
     dates: { fa: 'اسفند ۱۴۰۲', en: 'Mar 2024' },
     role: { fa: 'طراح گرافیک', en: 'Graphic designer' },
     text: {
-      fa: 'پوستر و کارت‌های شناسایی تیم برگزاری مسابقه‌ی برنامه‌نویسی ACM Local 2024 در دانشگاه صنعتی اصفهان. مکعبی که حروف ACM روی سه وجهش نقش بسته و رنگ‌هایش از سه رنگ اصلی ACM الهام گرفته، شخصیت اصلی هویت این دوره است.',
-      en: 'Poster and team ID cards for the ACM Local 2024 programming contest at Isfahan University of Technology. A cube with the letters ACM on its three faces, coloured after ACM’s three main colours, carries the identity of this edition.',
+      fa: 'پوستر و کارت‌های شناسایی تیم برگزاری مسابقه‌ی برنامه‌نویسی ACM Local 2024 در دانشگاه صنعتی اصفهان را طراحی کردم.',
+      en: 'I designed the poster and organising team ID cards for the ACM Local 2024 programming contest at Isfahan University of Technology.',
     },
     tone: 'black',
     captions: {

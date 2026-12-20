@@ -50,7 +50,7 @@ export const home = {
     description:
       'فاطمه خلیلی، مهندس کامپیوتر با تمرکز روی هوش مصنوعی در سلامت، طراح گرافیک و نقاش. پورتفولیو هنری، پژوهش‌ها و رزومه.',
     intro:
-      'مهندس کامپیوتر با تمرکز روی هوش مصنوعی در سلامت، و طراح گرافیک و نقاشی که شش سال برای رویدادها و آموزش تصویر ساخته است.',
+      'فاطمه خلیلی هستم، مهندس کامپیوتر و علاقه‌مند به هوش مصنوعی و کاربردهای آن، به‌خصوص در حوزه‌ی سلامت.',
     artLine: 'پوستر، هویت رویداد و تصویر برای آموزش، به‌علاوه‌ی نقاشی با مداد، مداد رنگی، آبرنگ، اکریلیک و دیجیتال.',
     artCta: 'دیدن پورتفولیو',
     acadLine: 'پژوهش، تحصیلات، تدریس و پروژه‌ها؛ مرتب و خلاصه.',
@@ -61,7 +61,7 @@ export const home = {
     description:
       'Fatemeh Khalili, a computer engineer focused on AI in healthcare, a graphic designer and a painter. Portfolio, research and resume.',
     intro:
-      'A computer engineer focused on AI in healthcare, and a graphic designer and painter who has spent six years making pictures for events and teaching.',
+      'I’m Fatemeh Khalili, a computer engineer interested in artificial intelligence and its applications, especially in healthcare.',
     artLine: 'Posters, event identities and pictures for teaching, plus paintings in pencil, coloured pencil, watercolour, acrylic and digital.',
     artCta: 'See the portfolio',
     acadLine: 'Research, education, teaching and projects, in one clear place.',
@@ -75,7 +75,7 @@ export const artPage = {
     description: 'پرونده‌ی آثار گرافیک فاطمه خلیلی: پوستر، هویت رویداد و محتوای بصری آموزشی و طراحی رابط کاربری برای APACHEE، ACM، رستا، کارسوق مهرگان و AICup.',
     kicker: 'GRAPHIC WORKS',
     hero: 'پورتفولیو هنری',
-    heroText: 'پوستر، هویت رویداد و تصویر برای آموزش؛ شش سال کار برای انجمن‌ها، مسابقه‌ها و رویدادهای علمی.',
+    heroText: 'طراحی پوستر و هویت بصری برای رویدادها؛ شش سال کار برای انجمن‌ها، مسابقات و رویدادهای علمی.',
     works: 'آثار',
     caseWord: 'پرونده‌ی',
     tools: 'ابزارها',
@@ -94,7 +94,7 @@ export const artPage = {
     description: 'Graphic design case files by Fatemeh Khalili: posters, event identities and educational visuals and UI design for APACHEE, ACM, Rasta, Karsoogh Mehregan and AICup.',
     kicker: 'GRAPHIC WORKS',
     hero: 'PORTFOLIO',
-    heroText: 'Posters, event identities and pictures for teaching: six years of work for student clubs, competitions and science events.',
+    heroText: 'Poster and visual identity design for events: six years of work for associations, competitions and science events.',
     works: 'Works',
     caseWord: 'Case:',
     tools: 'Tools',
