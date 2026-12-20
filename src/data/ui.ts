@@ -93,7 +93,7 @@ export const artPage = {
     title: 'Art & Design | Fatemeh Khalili',
     description: 'Graphic design case files by Fatemeh Khalili: posters, event identities and educational visuals and UI design for APACHEE, ACM, Rasta, Karsoogh Mehregan and AICup.',
     kicker: 'GRAPHIC WORKS',
-    hero: 'ART PORTFOLIO',
+    hero: 'PORTFOLIO',
     heroText: 'Posters, event identities and pictures for teaching: six years of work for student clubs, competitions and science events.',
     works: 'Works',
     caseWord: 'Case:',

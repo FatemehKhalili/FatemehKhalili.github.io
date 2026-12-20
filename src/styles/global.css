@@ -515,6 +515,7 @@ html[lang='en'] .art-hero .ghost {
   left: auto;
   right: 16px;
   text-align: right;
+  font-size: clamp(96px, 13.5vw, 180px);
 }
 
 .case {
