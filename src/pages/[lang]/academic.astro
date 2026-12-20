@@ -147,7 +147,14 @@ const fa = lang === 'fa';
         </div>
         <div>
           <h2>{a.skillsTitle}</h2>
-          <div class="skills">{a.skills.map((s) => <span>{s}</span>)}</div>
+          <div class="skill-groups">
+            {a.skills.map((g) => (
+              <div>
+                <h3 class="skill-group">{g.group}</h3>
+                <div class="skills">{g.items.map((s) => <span>{s}</span>)}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

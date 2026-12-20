@@ -1615,6 +1615,15 @@ html[lang='fa'] .pcard .big {
   border-top: 2px solid var(--a-fg);
   padding-top: 12px;
 }
+.skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.skill-group {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
 .skills {
   display: flex;
   flex-wrap: wrap;

@@ -25,7 +25,7 @@ type Academic = {
   leadershipTitle: string;
   leadership: Item[];
   skillsTitle: string;
-  skills: string[];
+  skills: { group: string; items: string[] }[];
   contactTitle: string;
 };
 
@@ -34,7 +34,7 @@ const fa: Academic = {
   description:
     'رزومه و پژوهش‌های فاطمه خلیلی: هوش مصنوعی در سلامت، پردازش سیگنال‌های زیستی و تحلیل تصاویر پزشکی.',
   nav: { research: 'پژوهش', experience: 'تجربه', projects: 'پروژه‌ها', education: 'تحصیلات' },
-  heroTitle: 'به ماشین‌ها یاد می‌دهم سیگنال‌های بدن را بخوانند.',
+  heroTitle: 'هوش مصنوعی را به خدمت سلامت می‌آورم.',
   heroText:
     'فاطمه خلیلی هستم، مهندس کامپیوتر و علاقه‌مند به هوش مصنوعی و کاربردهای آن، به‌خصوص در حوزه‌ی سلامت.',
   cv: 'دانلود رزومه (PDF)',
@@ -135,7 +135,15 @@ const fa: Academic = {
     { when: 'شهریور ۱۳۹۹ تا مرداد ۱۴۰۲', title: 'طراح گرافیک', org: 'کارسوق مهرگان' },
   ],
   skillsTitle: 'مهارت‌ها',
-  skills: ['Python', 'C', 'C++', 'MATLAB', 'برنامه‌نویسی شیءگرا (OOP)', 'پردازش سیگنال‌های زیستی (EEG)', 'شبکه‌های کامپیوتری', 'مجازی‌سازی', 'VMware ESXi', 'VMware vCenter', 'Active Directory', 'HTML', 'CSS', 'JavaScript', 'Git', 'LaTeX', 'Photoshop', 'Illustrator', 'Premiere Pro', 'Figma', 'فارسی (زبان مادری)', 'انگلیسی C1، آیلتس آکادمیک ۷٫۵'],
+  skills: [
+    { group: 'برنامه‌نویسی', items: ['Python', 'C', 'C++', 'MATLAB', 'برنامه‌نویسی شیءگرا (OOP)'] },
+    { group: 'هوش مصنوعی و سلامت', items: ['پردازش سیگنال‌های زیستی (EEG)'] },
+    { group: 'شبکه و زیرساخت', items: ['شبکه‌های کامپیوتری', 'مجازی‌سازی', 'VMware ESXi', 'VMware vCenter', 'Active Directory'] },
+    { group: 'توسعه‌ی فرانت‌اند', items: ['HTML', 'CSS', 'JavaScript'] },
+    { group: 'طراحی گرافیک', items: ['Photoshop', 'Illustrator', 'Premiere Pro', 'Figma'] },
+    { group: 'ابزارهای دیگر', items: ['Git', 'LaTeX'] },
+    { group: 'زبان‌ها', items: ['فارسی (زبان مادری)', 'انگلیسی C1، آیلتس آکادمیک ۷٫۵'] },
+  ],
   contactTitle: 'برای پژوهش در هوش مصنوعی و سلامت در تماس باشیم.',
 };
 
@@ -144,7 +152,7 @@ const en: Academic = {
   description:
     'CV and research of Fatemeh Khalili: AI in healthcare, biomedical signal processing and medical image analysis.',
   nav: { research: 'Research', experience: 'Experience', projects: 'Projects', education: 'Education' },
-  heroTitle: 'Teaching machines to read the body’s signals.',
+  heroTitle: 'Bringing AI to the service of health.',
   heroText:
     'I’m Fatemeh Khalili, a computer engineer interested in artificial intelligence and its applications, especially in healthcare.',
   cv: 'Download CV (PDF)',
@@ -245,7 +253,15 @@ const en: Academic = {
     { when: 'Sep 2020 to Aug 2023', title: 'Graphic designer', org: 'Karsoogh Mehregan' },
   ],
   skillsTitle: 'Skills',
-  skills: ['Python', 'C', 'C++', 'MATLAB', 'Object-oriented programming (OOP)', 'Biomedical signal processing (EEG)', 'Computer networking', 'Virtualisation', 'VMware ESXi', 'VMware vCenter', 'Active Directory', 'HTML', 'CSS', 'JavaScript', 'Git', 'LaTeX', 'Photoshop', 'Illustrator', 'Premiere Pro', 'Figma', 'Persian (native)', 'English C1, IELTS Academic 7.5'],
+  skills: [
+    { group: 'Programming', items: ['Python', 'C', 'C++', 'MATLAB', 'Object-oriented programming (OOP)'] },
+    { group: 'AI and health', items: ['Biomedical signal processing (EEG)'] },
+    { group: 'Networking and infrastructure', items: ['Computer networking', 'Virtualisation', 'VMware ESXi', 'VMware vCenter', 'Active Directory'] },
+    { group: 'Front-end development', items: ['HTML', 'CSS', 'JavaScript'] },
+    { group: 'Graphic design', items: ['Photoshop', 'Illustrator', 'Premiere Pro', 'Figma'] },
+    { group: 'Other tools', items: ['Git', 'LaTeX'] },
+    { group: 'Languages', items: ['Persian (native)', 'English C1, IELTS Academic 7.5'] },
+  ],
   contactTitle: 'Get in touch about research in AI for health.',
 };
 
