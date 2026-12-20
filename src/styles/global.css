@@ -342,10 +342,6 @@ html[lang='en'] .door-art .big {
   margin: 0;
   flex: 0 1 340px;
 }
-/* Persian reads from the right: keep the pair against the right edge. */
-[dir='rtl'] .door-acad .mini-row {
-  justify-content: flex-end;
-}
 .door-acad .mini-face {
   flex: none;
   width: clamp(88px, 9vw, 120px);
