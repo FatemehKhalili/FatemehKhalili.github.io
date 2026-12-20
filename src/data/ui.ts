@@ -11,8 +11,8 @@ export const ui = {
     langNav: 'زبان',
     sectionsNav: 'بخش‌ها',
     skip: 'رفتن به محتوا',
-    art: 'هنر و طراحی',
-    academic: 'آکادمیک و حرفه‌ای',
+    art: 'پورتفولیو هنری',
+    academic: 'رزومه',
     home: 'خانه',
     email: 'ارسال ایمیل',
     telegram: 'تلگرام',
@@ -31,8 +31,8 @@ export const ui = {
     langNav: 'Language',
     sectionsNav: 'Sections',
     skip: 'Skip to content',
-    art: 'Art & Design',
-    academic: 'Academic & Professional',
+    art: 'Portfolio',
+    academic: 'Resume',
     home: 'Home',
     email: 'Send an email',
     telegram: 'Telegram',
@@ -71,7 +71,7 @@ export const home = {
 
 export const artPage = {
   fa: {
-    title: 'هنر و طراحی | فاطمه خلیلی',
+    title: 'پورتفولیو هنری | فاطمه خلیلی',
     description: 'پرونده‌ی آثار گرافیک فاطمه خلیلی: پوستر، هویت رویداد و محتوای بصری آموزشی و طراحی رابط کاربری برای APACHEE، ACM، رستا، کارسوق مهرگان و AICup.',
     kicker: 'GRAPHIC WORKS',
     hero: 'پورتفولیو هنری',
@@ -90,7 +90,7 @@ export const artPage = {
     others: 'همکاری‌های دیگر',
   },
   en: {
-    title: 'Art & Design | Fatemeh Khalili',
+    title: 'Portfolio | Fatemeh Khalili',
     description: 'Graphic design case files by Fatemeh Khalili: posters, event identities and educational visuals and UI design for APACHEE, ACM, Rasta, Karsoogh Mehregan and AICup.',
     kicker: 'GRAPHIC WORKS',
     hero: 'PORTFOLIO',

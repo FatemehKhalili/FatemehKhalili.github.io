@@ -30,7 +30,7 @@ type Academic = {
 };
 
 const fa: Academic = {
-  title: 'آکادمیک و حرفه‌ای | فاطمه خلیلی',
+  title: 'رزومه | فاطمه خلیلی',
   description:
     'رزومه و پژوهش‌های فاطمه خلیلی: هوش مصنوعی در سلامت، پردازش سیگنال‌های زیستی و تحلیل تصاویر پزشکی.',
   nav: { research: 'پژوهش', experience: 'تجربه', projects: 'پروژه‌ها', education: 'تحصیلات' },
@@ -136,7 +136,7 @@ const fa: Academic = {
 };
 
 const en: Academic = {
-  title: 'Academic & Professional | Fatemeh Khalili',
+  title: 'Resume | Fatemeh Khalili',
   description:
     'CV and research of Fatemeh Khalili: AI in healthcare, biomedical signal processing and medical image analysis.',
   nav: { research: 'Research', experience: 'Experience', projects: 'Projects', education: 'Education' },
