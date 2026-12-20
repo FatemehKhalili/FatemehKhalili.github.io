@@ -330,10 +330,20 @@ html[lang='en'] .door-art .big {
   transform: rotate(11deg) translateX(6px);
 }
 
+/* Photo on the left, highlights snug on its right, in both languages. */
+.door-acad .mini-row {
+  margin-bottom: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  direction: ltr;
+}
+.door-acad .mini-row .mini-cv {
+  margin: 0;
+  flex: 1 1 auto;
+}
 .door-acad .mini-face {
-  position: absolute;
-  top: var(--s6);
-  inset-inline-end: var(--gutter);
+  flex: none;
   width: clamp(88px, 9vw, 120px);
   aspect-ratio: 4 / 5;
   object-fit: cover;

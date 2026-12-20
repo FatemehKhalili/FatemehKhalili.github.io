@@ -48,12 +48,14 @@ const secondPainting = paintingImages[1];
     </a>
 
     <a class="door door-acad" href={url(lang, 'academic/')}>
-      <Image class="mini-face" src={acadPhoto} alt="" width={240} aria-hidden="true" loading="eager" />
-      <div class="mini-cv" aria-hidden="true">
-        <div class="rule"></div>
-        <div><span>2026</span><span>AI in orthopaedic planning</span></div>
-        <div><span>2025</span><span>EEG response to music</span></div>
-        <div><span>2025</span><span>PragmaBand, MEDIS 3rd place</span></div>
+      <div class="mini-row" aria-hidden="true">
+        <Image class="mini-face" src={acadPhoto} alt="" width={240} loading="eager" />
+        <div class="mini-cv">
+          <div class="rule"></div>
+          <div><span>2026</span><span>AI in orthopaedic planning</span></div>
+          <div><span>2025</span><span>EEG response to music</span></div>
+          <div><span>2025</span><span>PragmaBand, MEDIS 3rd place</span></div>
+        </div>
       </div>
       <span class="big">{t.academic}</span>
       <span class="line">{h.acadLine}</span>
