@@ -498,13 +498,13 @@ html[lang='en'] .art-hero h1 {
 }
 .art-hero .ghost {
   position: absolute;
-  inset-inline-start: -20px;
-  bottom: -16px;
+  inset-inline-start: -14px;
+  bottom: 12px;
   z-index: 3;
   font-family: var(--f-en-display);
-  font-size: clamp(140px, 20vw, 280px);
+  font-size: clamp(110px, 16vw, 220px);
   line-height: 0.85;
-  color: rgb(255 255 255 / 0.14);
+  color: rgb(255 255 255 / 0.26);
   direction: ltr;
   text-align: left;
   pointer-events: none;
