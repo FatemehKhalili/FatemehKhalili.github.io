@@ -198,7 +198,7 @@ const en: Academic = {
     {
       when: 'Jul 2024 to Apr 2025',
       title: 'Network intern',
-      org: 'Payam Pardaz Co., Isfahan',
+      org: 'Isfahan, Iran',
       text: 'Worked with enterprise servers and RAID, and virtualisation with VMware vCenter.',
     },
   ],
