@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import artPortrait from '../../../Profile/IMG_20261220_011106_337.jpg';
 import LangSwitch from '../../components/LangSwitch.astro';
 import Arrow from '../../components/Arrow.astro';
-import { langs, url, site, telegramUrl, yearNow, digits, type Lang } from '../../data/site';
+import { langs, url, site, telegramUrl, shownEmail, shownTelegram, yearNow, digits, type Lang } from '../../data/site';
 import { ui, artPage } from '../../data/ui';
 import { artCases } from '../../data/art';
 import { imagesFor, captionFor, featured, paintingImages, mediumRank } from '../../data/artImages';
@@ -55,7 +55,7 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
       <a href="#works">{p.works}</a>
       {paintings.length > 0 && <a href="#painting">{p.painting}</a>}
       <a class="dim" href={url(lang, 'academic/')}>{t.academic}</a>
-      <a href="#contact">{p.contactNav}</a>
+      {(shownEmail || shownTelegram) && <a href="#contact">{p.contactNav}</a>}
       <LangSwitch lang={lang} page="art/" />
     </nav>
   </header>
@@ -167,13 +167,15 @@ const hiddenCount = paintings.filter((x) => !x.img.featured).length;
 
     <p class="tools"><b>{p.tools}</b> <span class="ltr">{p.toolsList}</span></p>
 
+    {(shownEmail || shownTelegram) && (
     <section class="art-contact" id="contact">
       <p>{p.contactTitle}</p>
       <div class="btns">
-        {site.email && <a class="btn-y" href={`mailto:${site.email}`}>{t.email}</a>}
-        <a class={site.email ? 'btn-o' : 'btn-y'} href={telegramUrl}>{t.telegram} <span class="ltr">@{site.telegram}</span></a>
+        {shownEmail && <a class="btn-y" href={`mailto:${shownEmail}`}>{t.email}</a>}
+        {shownTelegram && <a class={shownEmail ? 'btn-o' : 'btn-y'} href={telegramUrl}>{t.telegram} <span class="ltr">@{shownTelegram}</span></a>}
       </div>
     </section>
+    )}
   </main>
 
   <footer class="art-foot">

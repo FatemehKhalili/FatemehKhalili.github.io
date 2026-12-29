@@ -2,6 +2,8 @@
 // or from the content files next to it.
 
 export const site = {
+  // Set to true to show the email, Telegram and LinkedIn buttons again (hidden for now at Fatima's request).
+  showContact: false,
   // Contact email shown on the site. Leave empty to hide the email buttons.
   email: 'f.fatemeh.khalili@gmail.com',
   telegram: 'Fatimah_Khalili',
@@ -23,6 +25,11 @@ export function url(lang: Lang, page: PageKey = '') {
 }
 
 export const telegramUrl = `https://t.me/${site.telegram}`;
+
+// What the pages actually show: empty while showContact is false.
+export const shownEmail = site.showContact ? site.email : '';
+export const shownTelegram = site.showContact ? site.telegram : '';
+export const shownLinkedin = site.showContact ? site.linkedin : '';
 
 export function yearNow(lang: Lang) {
   return lang === 'fa'

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import LangSwitch from '../../components/LangSwitch.astro';
 import Arrow from '../../components/Arrow.astro';
-import { langs, url, site, telegramUrl, yearNow, type Lang } from '../../data/site';
+import { langs, url, site, telegramUrl, shownEmail, shownTelegram, shownLinkedin, yearNow, type Lang } from '../../data/site';
 import { ui, home } from '../../data/ui';
 import { imagesFor, paintingImages } from '../../data/artImages';
 import { artCases } from '../../data/art';
@@ -67,10 +67,10 @@ const secondPainting = paintingImages[1];
   <footer class="home-foot">
     <span>© {yearNow(lang)} {t.name}</span>
     <nav aria-label={t.sectionsNav}>
-      {site.email && <a href={`mailto:${site.email}`}>{t.email}</a>}
-      <a href={telegramUrl}>{t.telegram} <span class="ltr">@{site.telegram}</span></a>
+      {shownEmail && <a href={`mailto:${shownEmail}`}>{t.email}</a>}
+      {shownTelegram && <a href={telegramUrl}>{t.telegram} <span class="ltr">@{shownTelegram}</span></a>}
       <a href={site.github}>GitHub</a>
-      <a href={site.linkedin}>LinkedIn</a>
+      {shownLinkedin && <a href={shownLinkedin}>LinkedIn</a>}
     </nav>
   </footer>
 </Base>

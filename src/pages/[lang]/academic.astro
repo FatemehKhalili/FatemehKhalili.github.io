@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import portrait from '../../../Profile/IMG_20261220_011426_269.jpg';
 import LangSwitch from '../../components/LangSwitch.astro';
 import Arrow from '../../components/Arrow.astro';
-import { langs, url, site, telegramUrl, yearNow, type Lang } from '../../data/site';
+import { langs, url, site, telegramUrl, shownEmail, shownTelegram, shownLinkedin, yearNow, type Lang } from '../../data/site';
 import { ui } from '../../data/ui';
 import { academic } from '../../data/academic';
 
@@ -37,10 +37,10 @@ const fa = lang === 'fa';
         <p>{a.heroText}</p>
         <div class="chips">
           {site.cvPdf && <a class="chip-main" href={site.cvPdf} download>{a.cv}</a>}
-          {site.email && <a class={site.cvPdf ? 'chip' : 'chip-main'} href={`mailto:${site.email}`}>{t.email}</a>}
+          {shownEmail && <a class={site.cvPdf ? 'chip' : 'chip-main'} href={`mailto:${shownEmail}`}>{t.email}</a>}
           <a class="chip" href={site.github}>GitHub</a>
-          <a class="chip" href={site.linkedin}>LinkedIn</a>
-          <a class="chip" href={telegramUrl}>{t.telegram} <span class="ltr">@{site.telegram}</span></a>
+          {shownLinkedin && <a class="chip" href={shownLinkedin}>LinkedIn</a>}
+          {shownTelegram && <a class="chip" href={telegramUrl}>{t.telegram} <span class="ltr">@{shownTelegram}</span></a>}
         </div>
       </div>
       <div class="side">
@@ -160,14 +160,16 @@ const fa = lang === 'fa';
     </section>
   </main>
 
+  {site.showContact && (
   <section class="ac-contact" id="contact">
     <p>{a.contactTitle}</p>
     <div class="chips">
-      {site.email && <a class="chip-main" href={`mailto:${site.email}`}>{t.email}</a>}
-      <a class={site.email ? 'chip' : 'chip-main'} href={telegramUrl}>{t.telegram} <span class="ltr">@{site.telegram}</span></a>
+      {shownEmail && <a class="chip-main" href={`mailto:${shownEmail}`}>{t.email}</a>}
+      {shownTelegram && <a class={shownEmail ? 'chip' : 'chip-main'} href={telegramUrl}>{t.telegram} <span class="ltr">@{shownTelegram}</span></a>}
       <a class="chip" href={site.linkedin}>LinkedIn</a>
     </div>
   </section>
+  )}
   <footer class="ac-foot">
     <span>© {yearNow(lang)} {t.name}</span>
     <a href={url(lang, 'art/')}>{t.art} <Arrow /></a>
